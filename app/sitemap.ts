@@ -1,13 +1,11 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://lukasstinson.com';
-  
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      url: site.url,
+      changeFrequency: "monthly",
       priority: 1,
     },
   ];

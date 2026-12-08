@@ -37,6 +37,14 @@ npm run lint   # Run ESLint
 - Tailwind CSS 4
 - Vercel Analytics
 
+## SEO
+
+Production SEO defaults and the shared identity configuration live in `lib/site.ts`.
+The homepage owns its canonical URL, page-specific metadata, social card metadata,
+and JSON-LD in `app/page.tsx`. Update `app/sitemap.ts` when adding an indexable
+route, and keep `app/robots.ts` pointed at the production sitemap without blocking
+required Next.js assets.
+
 ## Contact
 
 - [Email](mailto:stinser01@gmail.com)
