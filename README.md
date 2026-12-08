@@ -1,70 +1,44 @@
-# Lukas Stinson - Portfolio Website
+# Lukas Stinson Portfolio
 
-A modern, SEO-optimized portfolio website built with Next.js 14, React, TypeScript, and Tailwind CSS.
+Personal portfolio for Lukas Stinson, covering work experience, projects, education, certifications, and contact links.
 
-lukasstinson.com
+Live site: [lukasstinson.com](https://lukasstinson.com)
 
-## Features
+## Requirements
 
-- 🎨 Modern, responsive design with dark mode support
-- 🔍 Comprehensive SEO optimization
-- 📊 Interactive timeline showcasing experience and projects
-- 🎓 Dedicated education section
-- 🏷️ Structured data (Schema.org) for better search engine understanding
-- 📱 Mobile-first, responsive layout
-- ⚡ Built with Next.js 14 App Router for optimal performance
+- Node.js 26.14.0
+- npm 11.21.3
 
-## SEO Features Implemented
+The required versions are defined in [`.nvmrc`](.nvmrc) and [`package.json`](package.json).
 
-### 1. **Metadata & OpenGraph**
-- Comprehensive meta tags for search engines
-- Open Graph tags for social media sharing
-- Twitter Card support
-- Canonical URLs
-- Proper title templates
-
-### 2. **Structured Data (JSON-LD)**
-- Person schema with professional information
-- Education and skills data
-- Contact information and social links
-- Helps Google create knowledge panels
-
-### 4. **Technical SEO**
-- Automatic sitemap generation at `/sitemap.xml`
-- Robots.txt at `/robots.txt`
-- Proper robots meta tags
-- Fast page loads with Next.js optimization
-
-## Setup & Installation
+## Local development
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
 npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
 ```
 
-## Tech Stack
+Open [http://localhost:3000](http://localhost:3000).
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Fonts**: Geist Sans & Geist Mono
-- **Deployment**: Vercel (recommended)
+## Scripts
 
-## License
+```bash
+npm run dev    # Start the development server
+npm run build  # Create a production build
+npm start      # Run the production build
+npm run lint   # Run ESLint
+```
 
-© 2026 Lukas Stinson. All rights reserved.
+## Stack
+
+- Next.js 16.5.1
+- React 19.2.3
+- TypeScript
+- Tailwind CSS 4
+- Vercel Analytics
 
 ## Contact
 
-- Email: stinser01@gmail.com
-- LinkedIn: [linkedin.com/in/lukasstinson422](https://www.linkedin.com/in/lukasstinson422/)
-- Location: Victoria, BC / Toronto, ON
+- [Email](mailto:stinser01@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/lukasstinson422/)
+- [GitHub](https://github.com/lustinson)
