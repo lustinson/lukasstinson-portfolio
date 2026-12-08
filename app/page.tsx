@@ -470,13 +470,13 @@ export default function Home() {
                   Hey There!
                 </h2>
                 <p className="text-zinc-300 leading-relaxed text-sm">
-                I'm a software developer with experience across data integrations, cloud infrastructure, and full-stack development. 
+                I&apos;m a software developer with experience across data integrations, cloud infrastructure, and full-stack development.
                 <br />
                 <br />
-                I've worked in small teams and startup environments where I helped migrate platforms, build ETL pipelines, develop AWS-based integrations, and ship features quickly. I'm a fast learner who loves picking up new technologies, solving hard problems, and contributing wherever I can add value. 
+                I&apos;ve worked in small teams and startup environments where I helped migrate platforms, build ETL pipelines, develop AWS-based integrations, and ship features quickly. I&apos;m a fast learner who loves picking up new technologies, solving hard problems, and contributing wherever I can add value.
                 <br />
                 <br />
-                I'm dedicated, adaptable, and always eager to take on new challenges that push my skills forward.
+                I&apos;m dedicated, adaptable, and always eager to take on new challenges that push my skills forward.
                 </p>
                 <div className="mt-4">
                   <h3 className="text-sm font-semibold text-zinc-50 mb-2">Technical Skills</h3>
