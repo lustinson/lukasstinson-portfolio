@@ -7,7 +7,10 @@ const apiHost = new URL(
 const assetHost = apiHost.replace(".i.posthog.com", "-assets.i.posthog.com");
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   async rewrites() {
     if (process.env.NODE_ENV !== "production") {
       return [];
