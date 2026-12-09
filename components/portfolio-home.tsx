@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
+import { capturePostHogEvent } from '@/lib/posthog-client';
 import { site } from '@/lib/site';
 
 interface TimelineItem {
@@ -316,6 +317,7 @@ export default function PortfolioHome() {
   const primaryCertification = certificationsData[0];
 
   const handleFilterChange = (newFilter: 'all' | 'experience' | 'project') => {
+    capturePostHogEvent('timeline_filter_changed', { filter: newFilter, previous_filter: filter });
     setFilter(newFilter);
     // Scroll to timeline section with smooth behavior
     setTimeout(() => {
@@ -353,12 +355,14 @@ export default function PortfolioHome() {
               <div className="flex gap-4 mt-2 text-sm">
                 <a 
                   href={`mailto:${site.email}`}
+                  onClick={() => capturePostHogEvent('contact_link_clicked', { link_type: 'email' })}
                   className="text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   {site.email}
                 </a>
                 <a 
                   href={site.linkedIn}
+                  onClick={() => capturePostHogEvent('contact_link_clicked', { link_type: 'linkedin' })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 dark:text-blue-400 hover:underline"
@@ -367,6 +371,7 @@ export default function PortfolioHome() {
                 </a>
                 <a 
                   href={site.gitHub}
+                  onClick={() => capturePostHogEvent('contact_link_clicked', { link_type: 'github' })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 dark:text-blue-400 hover:underline"
@@ -535,6 +540,7 @@ export default function PortfolioHome() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block"
+                      onClick={() => capturePostHogEvent('certification_verification_clicked', { certification_id: primaryCertification.id, certification_name: primaryCertification.name, source: 'badge' })}
                       aria-label={`View ${primaryCertification.name} credential`}
                     >
                       <Image
@@ -579,6 +585,7 @@ export default function PortfolioHome() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-1 inline-block text-sm text-blue-400 hover:underline"
+                        onClick={() => capturePostHogEvent('certification_verification_clicked', { certification_id: cert.id, certification_name: cert.name, source: 'verify_link' })}
                       >
                         Verify credential
                       </a>
@@ -708,6 +715,7 @@ export default function PortfolioHome() {
                                 target="_blank" 
                                 rel="noopener noreferrer"
                                 className="hover:underline"
+                                onClick={() => capturePostHogEvent('organization_link_clicked', { organization: item.organization, item_id: item.id, item_type: item.type })}
                               >
                                 {item.organization}
                               </a>
