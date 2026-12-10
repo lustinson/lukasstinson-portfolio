@@ -1,24 +1,3 @@
-export type ProjectCategory = "commerce" | "product" | "data";
-
-export interface Project {
-  slug: string;
-  name: string;
-  shortName: string;
-  category: ProjectCategory;
-  categoryLabel: string;
-  role: string;
-  relationship: string;
-  dateLabel: string;
-  summary: string;
-  contributionSummary: string;
-  technologies: string[];
-  liveUrl?: string;
-  repositoryUrl?: string;
-  desktopPreview?: string;
-  mobilePreview?: string;
-  previewTone: "cobalt" | "lime" | "navy";
-}
-
 export interface ExperienceItem {
   id: string;
   title: string;
@@ -36,114 +15,40 @@ export const services = [
   {
     id: "automation",
     number: "01",
-    title: "Business Automation & Integrations",
+    title: "Workflow Automation & Connections",
     description:
-      "Connect the tools you already use and remove repetitive handoffs, duplicate entry, and avoidable follow-up work.",
+      "Connect the tools you already use so information moves on its own and your team has fewer repetitive tasks to chase.",
     detail:
       "I map the workflow first, then build the right integration or automation around how your team actually operates.",
   },
   {
     id: "applications",
     number: "02",
-    title: "Custom Business Applications",
+    title: "Custom Business Software",
     description:
-      "Replace spreadsheet workarounds and inflexible software with focused tools built around your process.",
+      "Replace spreadsheet workarounds and disconnected software with one dependable tool shaped around how your business runs.",
     detail:
-      "From internal portals to customer-facing products, I take useful software from requirements through deployment.",
+      "From internal portals to customer-facing products, I turn the real operational need into a useful, maintainable system.",
   },
   {
     id: "data",
     number: "03",
-    title: "Data Engineering & Business Intelligence",
+    title: "Data & Reporting You Can Trust",
     description:
-      "Turn scattered operational data into reliable pipelines, reporting, and information teams can act on.",
+      "Bring scattered information together so reporting is easier to trust and no one has to rebuild the same numbers by hand.",
     detail:
-      "I help organize data sources, automate transformations, improve reporting, and make the underlying flow easier to maintain.",
+      "I organize data sources, automate the flow, and leave your team with reporting they can understand and maintain.",
   },
   {
     id: "ai",
     number: "04",
-    title: "Practical AI Implementation",
+    title: "Practical AI, Where It Helps",
     description:
-      "Apply AI where it can genuinely reduce effort, improve service, or unlock a useful new product capability.",
+      "Use AI for a specific, worthwhile task that reduces effort without adding another complicated tool to manage.",
     detail:
-      "The focus stays on a clear business use case, dependable integrations, and safeguards around the real workflow.",
+      "The focus stays on a clear business use case, dependable integrations, and sensible safeguards around the real workflow.",
   },
 ] as const;
-
-export const projects: Project[] = [
-  {
-    slug: "dontbonk",
-    name: "DontBonk",
-    shortName: "DontBonk",
-    category: "commerce",
-    categoryLabel: "Commerce & integrations",
-    role: "Technical Advisor / Web Developer",
-    relationship: "Part-time contributor",
-    dateLabel: "January 2026 to present",
-    summary:
-      "A production commerce platform for an endurance sports nutrition startup, built to support a growing brand and product launches.",
-    contributionSummary:
-      "I designed and deployed the marketing site, configured hosting and domains, and continued development of the headless Shopify storefront and integrations.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Shopify Storefront API",
-      "PostHog",
-      "Ecommerce integrations",
-    ],
-    liveUrl: "https://www.dontbonk.ca/",
-    desktopPreview: "/projects/dontbonk-desktop.png",
-    mobilePreview: "/projects/dontbonk-mobile.png",
-    previewTone: "cobalt",
-  },
-  {
-    slug: "buildwithdave",
-    name: "BuildwithDave",
-    shortName: "Dave",
-    category: "product",
-    categoryLabel: "Full-stack product & AI",
-    role: "Full Stack Developer",
-    relationship: "Project contributor",
-    dateLabel: "December 2025 to June 2026",
-    summary:
-      "AI-enabled software for contractor estimates, invoices, and jobs, built by a small early-stage product team.",
-    contributionSummary:
-      "I contributed across the React and TypeScript frontend and Go backend, shipping production features with the team.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Go",
-      "PostgreSQL",
-      "AWS Bedrock",
-    ],
-    liveUrl: "https://www.buildwithdave.com/",
-    desktopPreview: "/projects/buildwithdave-desktop.png",
-    previewTone: "lime",
-  },
-  {
-    slug: "8twelve-mortgage",
-    name: "8Twelve Mortgage",
-    shortName: "8Twelve",
-    category: "data",
-    categoryLabel: "Data engineering & cloud",
-    role: "Software Developer",
-    relationship: "Full-time employment",
-    dateLabel: "May 2023 to November 2025",
-    summary:
-      "Cloud data pipelines and reporting systems supporting analytics, partner lead ingestion, and mortgage renewal workflows.",
-    contributionSummary:
-      "I built ETL and ingestion pipelines, led the reporting move to QuickSight, and automated renewal notifications for deal agents.",
-    technologies: [
-      "AWS Glue",
-      "SQL",
-      "AWS QuickSight",
-      "AWS Lambda",
-      "AWS CDK",
-    ],
-    previewTone: "navy",
-  },
-];
 
 export const experience: ExperienceItem[] = [
   {
@@ -172,9 +77,9 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    id: "buildwithdave",
+    id: "dave",
     title: "Full Stack Developer (Part-time)",
-    organization: "BuildwithDave",
+    organization: "Dave",
     location: "Victoria, BC",
     startDate: "2025-12",
     endDate: "2026-06",
@@ -287,12 +192,5 @@ export const skillGroups = [
     summary: "A dependable foundation for collaborative delivery.",
     skills: ["Git", "Testing", "Requirements gathering", "Code reviews", "Technical documentation"],
   },
-] as const;
-
-export const projectFilters = [
-  { id: "all", label: "All work" },
-  { id: "commerce", label: "Commerce" },
-  { id: "product", label: "Products & AI" },
-  { id: "data", label: "Data & cloud" },
 ] as const;
 

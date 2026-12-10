@@ -14,6 +14,8 @@ export const sectionShellClass =
 export const sectionKickerClass =
   "mb-4 text-sm font-semibold text-accent";
 
+export const projectPreviewBackgroundClass = "bg-surface-cobalt-soft";
+
 interface SectionShellProps extends ComponentPropsWithoutRef<"div"> {
   children: ReactNode;
 }

@@ -24,16 +24,16 @@ import {
   certification,
   education,
   experience,
-  projects,
   services,
   skillGroups,
 } from "@/lib/portfolio-data";
+import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 const capabilities = [
-  { label: "Full-stack development", icon: CodeIcon },
-  { label: "Data & integrations", icon: DatabaseIcon },
-  { label: "Automation", icon: BoltIcon },
+  { label: "Business automation", icon: BoltIcon },
+  { label: "Data and analytics", icon: DatabaseIcon },
+  { label: "Custom software", icon: CodeIcon },
   { label: "Practical AI", icon: SparkIcon },
 ];
 
@@ -59,24 +59,24 @@ export default function PortfolioHome() {
           aria-labelledby="hero-title"
         >
           <div className="flow-root lg:pr-80">
-            <p className="mb-8 flex items-center gap-2.5 text-sm font-semibold text-muted">
-              <span
-                className="size-2.5 rounded-full bg-accent-lime shadow-[0_0_0_5px_rgb(199_243_107/0.24)]"
-                aria-hidden="true"
-              />
-              Software / Automation / Consulting
+            <p className="mb-8 text-sm font-semibold text-muted">
+              <span className="box-decoration-clone px-1 uppercase [background:linear-gradient(transparent_8%,var(--accent-lime)_8%,var(--accent-lime)_92%,transparent_92%)] [-webkit-box-decoration-break:clone]">
+                Automation • Software • Consulting / Victoria, BC
+              </span>
             </p>
             <h1
               id="hero-title"
-              className="max-w-3xl text-5xl font-semibold tracking-[-0.065em] leading-[0.95] sm:text-6xl lg:text-7xl"
+              className="max-w-3xl text-5xl font-bold tracking-[-0.065em] leading-[0.95] sm:text-6xl lg:text-7xl"
             >
-              I build software that helps small businesses{" "}
-              <span className="text-accent">work smarter.</span>
+              Fewer things to worry about.{" "}
+              <span className="text-accent">
+                More room to run your business.
+              </span>
             </h1>
             <div className="mt-7 flex items-center gap-4 lg:block">
-              <p className="min-w-0 flex-1 text-lg leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-xl">
-                Custom applications, thoughtful integrations, data systems, and
-                practical automation.
+              <p className="min-w-0 flex-1 text-lg leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
+                I don&apos;t sell technology. I build and maintain the reliable
+                systems that take technical busywork off your plate.
               </p>
               <figure className="group relative m-0 w-36 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:mt-0 lg:w-72 lg:pb-10">
                 <div
@@ -90,8 +90,8 @@ export default function PortfolioHome() {
                     width={1536}
                     height={2048}
                     sizes="(max-width: 639px) 144px, (max-width: 1023px) 192px, 288px"
-                    className="h-full w-full object-cover object-[50%_48%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                    priority
+                    className="h-full w-full scale-[1.20] object-cover object-[50%_48%] transition-transform duration-700 ease-out group-hover:scale-[1.105]"
+                    preload
                   />
                 </div>
               </figure>
@@ -112,22 +112,6 @@ export default function PortfolioHome() {
                 Get in touch
               </ButtonLink>
             </div>
-            <dl className="mt-10 grid grid-cols-2 gap-5 border-t border-line pt-5">
-              <div className="grid gap-1">
-                <dt className="text-xs font-semibold text-muted">Based in</dt>
-                <dd className="m-0 text-sm font-semibold tracking-tight">
-                  Victoria, BC
-                </dd>
-              </div>
-              <div className="grid gap-1">
-                <dt className="text-xs font-semibold text-muted">
-                  Working across
-                </dt>
-                <dd className="m-0 text-sm font-semibold tracking-tight">
-                  Software, data & cloud
-                </dd>
-              </div>
-            </dl>
           </div>
         </section>
 
@@ -138,7 +122,7 @@ export default function PortfolioHome() {
           {capabilities.map(({ label, icon: Icon }, index) => (
             <div
               key={label}
-              className={`flex min-h-22 items-center gap-3 p-4 text-sm font-semibold tracking-tight ${
+              className={`flex min-h-14 items-center gap-3 px-4 py-3 text-sm font-semibold tracking-tight ${
                 index % 2 === 0 ? "border-r border-line" : ""
               } ${index < 2 ? "border-b border-line sm:border-b-0" : ""} sm:justify-center sm:border-r sm:last:border-r-0`}
             >
@@ -158,13 +142,14 @@ export default function PortfolioHome() {
               <div>
                 <p className={sectionKickerClass}>Selected work</p>
                 <h2 id="work-title" className={sectionTitleClass}>
-                  Software built around the{" "}
-                  <span className="text-accent">real work.</span>
+                  Real projects that solve real{" "}
+                  <span className="text-accent">business challenges.</span>
                 </h2>
               </div>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
-                A focused set of commerce, product, data, and cloud projects
-                where thoughtful engineering helps a business move forward.
+                A few examples of how I&apos;ve used software, automation and
+                data to simplify operations, connect systems and reduce manual
+                work for growing businesses.
               </p>
             </div>
             <ProjectShowcase projects={projects} />
@@ -181,12 +166,14 @@ export default function PortfolioHome() {
               <div className="max-w-5xl">
                 <p className={sectionKickerClass}>How I can help</p>
                 <h2 id="services-title" className={sectionTitleClass}>
-                  Practical technology for the way your{" "}
-                  <span className="text-accent">business actually works.</span>
+                  Technology should leave you with{" "}
+                  <span className="text-accent">
+                    fewer things to worry about.
+                  </span>
                 </h2>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                  Start with the operational problem, then choose the lightest
-                  dependable system that solves it.
+                  We start with what is slowing the business down, then build the
+                  simplest dependable system that solves it.
                 </p>
               </div>
             </Reveal>
@@ -245,24 +232,25 @@ export default function PortfolioHome() {
                   id="about-title"
                   className="max-w-5xl text-5xl font-semibold tracking-[-0.06em] leading-none sm:text-6xl lg:text-7xl"
                 >
-                  Good software removes friction. It does not add ceremony.
+                  I don&apos;t sell technology. I sell fewer things for business
+                  owners to worry about.
                 </h2>
               </div>
               <div className="max-w-3xl self-start text-lg leading-relaxed tracking-tight text-zinc-300 sm:text-xl">
                 <p>
-                  I&apos;m a software developer who enjoys the point where
-                  operations, data, and a real user problem meet.
+                  I&apos;m a software developer who starts with the operational
+                  problem, not the programming language.
                 </p>
                 <p className="mt-6">
-                  My work spans customer-facing products, internal tools, cloud
-                  infrastructure, integrations, and data pipelines. I&apos;m
-                  comfortable moving from requirements to implementation and
-                  deployment, with the people using the system kept in view.
+                  My work spans customer-facing products, internal tools,
+                  integrations and data systems. I can connect the pieces, but
+                  the standard stays simple: make work clearer, safer and easier
+                  for the people running the business.
                 </p>
                 <p className="mt-6">
-                  The goal is practical: leave the business with software that
-                  is understandable, maintainable, and useful in day-to-day
-                  work.
+                  The goal is practical: leave the business with a system that
+                  works reliably, makes sense to its users and does not create a
+                  new problem to manage.
                 </p>
               </div>
               <div
@@ -543,13 +531,13 @@ export default function PortfolioHome() {
                   id="contact-title"
                   className="max-w-3xl text-4xl font-semibold tracking-[-0.06em] leading-none sm:text-5xl lg:text-6xl"
                 >
-                  Have a process, product, or data problem worth solving?
+                  What could your business worry about less?
                 </h2>
               </div>
               <div>
                 <p className="mb-6 max-w-md text-base leading-relaxed text-zinc-300">
-                  Tell me what is slowing the team down. I&apos;ll help you
-                  identify a practical next step.
+                  Tell me what is taking too much time or falling between
+                  systems. I&apos;ll help you identify a practical next step.
                 </p>
                 <ButtonLink variant="lime" href={`mailto:${site.email}`}>
                   <MailIcon className="size-4.5" />

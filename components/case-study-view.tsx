@@ -5,24 +5,23 @@ import { SiteHeader } from "@/components/site-header";
 import {
   ButtonLink,
   iconLinkClass,
+  projectPreviewBackgroundClass,
   SectionShell,
   sectionKickerClass,
 } from "@/components/ui";
-import type { CaseStudy } from "@/lib/case-studies";
-import { projects, type Project } from "@/lib/portfolio-data";
+import { getNextProject, type Project } from "@/lib/projects";
 
 interface CaseStudyViewProps {
   project: Project;
-  caseStudy: CaseStudy;
 }
 
 const copyTextClass = "mt-4.5 text-base leading-relaxed text-muted";
 const bulletItemClass =
   "relative pl-4.5 text-sm leading-relaxed text-muted before:absolute before:left-0 before:top-[0.72em] before:size-1.25 before:rounded-full before:bg-accent";
 
-export function CaseStudyView({ project, caseStudy }: CaseStudyViewProps) {
-  const projectIndex = projects.findIndex((item) => item.slug === project.slug);
-  const nextProject = projects[(projectIndex + 1) % projects.length];
+export function CaseStudyView({ project }: CaseStudyViewProps) {
+  const { caseStudy } = project;
+  const nextProject = getNextProject(project.slug);
 
   return (
     <>
@@ -46,7 +45,7 @@ export function CaseStudyView({ project, caseStudy }: CaseStudyViewProps) {
                 <h1
                   id="case-study-title"
                   className={`font-semibold tracking-[-0.075em] leading-[0.9] ${
-                    project.slug === "buildwithdave"
+                    project.slug === "dave"
                       ? "text-5xl sm:text-7xl lg:text-8xl"
                       : "text-6xl sm:text-8xl lg:text-9xl"
                   }`}
@@ -58,10 +57,9 @@ export function CaseStudyView({ project, caseStudy }: CaseStudyViewProps) {
                 <p className="text-lg leading-relaxed tracking-tight text-muted sm:text-xl lg:text-2xl">
                   {caseStudy.lead}
                 </p>
-                <dl className="mt-7.5 grid grid-cols-2 gap-5 border-t border-line pt-5 sm:grid-cols-3">
+                <dl className="mt-7.5 grid grid-cols-2 gap-5 border-t border-line pt-5">
                   {[
                     ["My role", project.role],
-                    ["Relationship", project.relationship],
                     ["Timeline", project.dateLabel],
                   ].map(([label, value]) => (
                     <div key={label} className="grid gap-1.5">
@@ -78,13 +76,7 @@ export function CaseStudyView({ project, caseStudy }: CaseStudyViewProps) {
             </div>
 
             <div
-              className={`relative mt-14 grid overflow-hidden rounded-3xl border border-foreground/10 p-5 pb-13 sm:mt-18 sm:px-13 sm:py-14 sm:pb-18 lg:mt-20 lg:px-21 lg:py-18 lg:pb-25 ${
-                project.previewTone === "navy"
-                  ? "bg-foreground"
-                  : project.previewTone === "lime"
-                    ? "bg-accent-lime/50"
-                    : "bg-accent/12"
-              }`}
+              className={`relative mt-14 grid overflow-hidden rounded-3xl border border-foreground/10 p-5 pb-13 sm:mt-18 sm:px-13 sm:py-14 sm:pb-18 lg:mt-20 lg:px-21 lg:py-18 lg:pb-25 ${projectPreviewBackgroundClass}`}
             >
               <ProjectPreview project={project} variant="case-study" />
             </div>
@@ -234,40 +226,6 @@ export function CaseStudyView({ project, caseStudy }: CaseStudyViewProps) {
                 ))}
               </ul>
             </div>
-          </div>
-        </CaseStudySection>
-
-        <section className="bg-card py-21 sm:py-26 lg:py-32">
-          <SectionShell>
-            <SectionLabel number="06" title="Technology stack" />
-            <ul className="mt-10 flex flex-wrap gap-2.5">
-              {project.technologies.map((technology) => (
-                <li
-                  key={technology}
-                  className="rounded-full border border-line bg-background px-4.5 py-3.5 text-sm font-semibold"
-                >
-                  {technology}
-                </li>
-              ))}
-            </ul>
-          </SectionShell>
-        </section>
-
-        <CaseStudySection number="07" title="Verified results & learnings">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(21.25rem,0.95fr)] lg:items-start lg:gap-20">
-            <ul className="grid gap-3.5">
-              {caseStudy.outcomes.map((outcome) => (
-                <li key={outcome} className={bulletItemClass}>
-                  {outcome}
-                </li>
-              ))}
-            </ul>
-            <blockquote className="m-0 rounded-2xl bg-surface-cobalt-soft p-7.5">
-              <span className="text-xs font-bold text-accent">Learning</span>
-              <p className="mt-4.5 text-xl font-medium tracking-tight leading-relaxed lg:text-2xl">
-                {caseStudy.learnings}
-              </p>
-            </blockquote>
           </div>
         </CaseStudySection>
 

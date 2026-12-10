@@ -2,7 +2,7 @@ export const site = {
   name: "Lukas Stinson",
   title: "Lukas Stinson | Software Developer & Technology Consultant",
   description:
-    "Lukas Stinson builds custom software, integrations, data systems, automation, and practical AI for small businesses in Victoria, BC.",
+    "Lukas Stinson helps small businesses simplify operations with reliable software, connected systems, automation, reporting, and practical AI.",
   url: "https://lukasstinson.com",
   email: "stinser01@gmail.com",
   linkedIn: "https://www.linkedin.com/in/lukasstinson422/",

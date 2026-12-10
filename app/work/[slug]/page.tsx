@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/case-study-view";
-import { getCaseStudy } from "@/lib/case-studies";
-import { projects } from "@/lib/portfolio-data";
+import { getProject, projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 interface CaseStudyPageProps {
@@ -17,10 +16,9 @@ export async function generateMetadata({
   params,
 }: CaseStudyPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-  const caseStudy = getCaseStudy(slug);
+  const project = getProject(slug);
 
-  if (!project || !caseStudy) {
+  if (!project) {
     notFound();
   }
 
@@ -29,21 +27,21 @@ export async function generateMetadata({
 
   return {
     title: `${project.name} Case Study`,
-    description: caseStudy.description,
+    description: project.caseStudy.description,
     alternates: { canonical: canonicalPath },
     openGraph: {
       type: "article",
       locale: "en_CA",
       url: canonicalPath,
       title: `${project.name} Case Study | Lukas Stinson`,
-      description: caseStudy.description,
+      description: project.caseStudy.description,
       siteName: site.name,
       images: [{ url: image, alt: `${project.name} website preview` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.name} Case Study | Lukas Stinson`,
-      description: caseStudy.description,
+      description: project.caseStudy.description,
       images: [image],
     },
   };
@@ -51,10 +49,9 @@ export async function generateMetadata({
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-  const caseStudy = getCaseStudy(slug);
+  const project = getProject(slug);
 
-  if (!project || !caseStudy) {
+  if (!project) {
     notFound();
   }
 
@@ -64,7 +61,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       {
         "@type": "CreativeWork",
         name: `${project.name} Case Study`,
-        description: caseStudy.description,
+        description: project.caseStudy.description,
         url: `${site.url}/work/${project.slug}`,
         image: project.desktopPreview
           ? `${site.url}${project.desktopPreview}`
@@ -110,7 +107,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <CaseStudyView project={project} caseStudy={caseStudy} />
+      <CaseStudyView project={project} />
     </>
   );
 }

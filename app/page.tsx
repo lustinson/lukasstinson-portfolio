@@ -47,7 +47,7 @@ const structuredData = {
     url: site.url,
     jobTitle: "Software Developer and Technology Consultant",
     description:
-      "Software developer and technology consultant building custom applications, integrations, data systems, automation, and practical AI for small businesses.",
+      "Software developer and technology consultant helping business owners simplify operations, connect systems, and take manual work off their plate.",
     email: site.email,
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -74,6 +74,8 @@ const structuredData = {
       "Full Stack Development",
       "Business Automation",
       "Software Integrations",
+      "Business Software",
+      "Automated Reporting",
       "Practical AI",
       "Next.js",
       "PostgreSQL",
