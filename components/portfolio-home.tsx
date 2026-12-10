@@ -411,13 +411,7 @@ export default function PortfolioHome() {
                 </Reveal>
                 <Reveal>
                   <div className="rounded-2xl border border-line bg-surface-certification p-7">
-                    <a
-                      href={certification.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mb-6 grid size-37.5 place-items-center"
-                      aria-label={`Verify ${certification.name}`}
-                    >
+                    <div className="mx-auto mb-6 grid size-37.5 place-items-center">
                       <Image
                         src={certification.badgePath}
                         alt={`${certification.name} badge`}
@@ -426,7 +420,7 @@ export default function PortfolioHome() {
                         sizes="160px"
                         className="h-auto w-37.5 object-contain"
                       />
-                    </a>
+                    </div>
                     <span className="block text-xs font-semibold text-muted">
                       Certification · {certification.issued}
                     </span>
@@ -436,15 +430,6 @@ export default function PortfolioHome() {
                     <p className="mt-3 text-sm font-semibold text-accent">
                       {certification.issuer}
                     </p>
-                    <a
-                      className={`group mt-3 ${textLinkStrongClass}`}
-                      href={certification.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Verify credential
-                      <ArrowUpRightIcon className={iconLinkClass} />
-                    </a>
                   </div>
                 </Reveal>
               </aside>

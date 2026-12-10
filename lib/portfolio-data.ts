@@ -137,7 +137,6 @@ export const education = {
   start: "2019",
   end: "2024",
   coursework: [
-    "Music Information Retrieval",
     "Data Mining",
     "Intro to Artificial Intelligence",
     "Computer Architecture",
