@@ -263,8 +263,21 @@ function SectionLabel({ number, title, dark = false }: SectionLabelProps) {
         dark ? "border-white/20" : "border-line"
       }`}
     >
-      <span className={`text-xs font-bold ${dark ? "text-accent-lime" : "text-accent"}`}>
-        {number}
+      <span
+        aria-label={`Section ${Number(number)} of 5`}
+        className={`inline-flex items-baseline gap-1.5 self-start border-l-2 pl-3 font-mono text-xl font-medium tracking-tight ${
+          dark
+            ? "border-accent-lime text-accent-lime"
+            : "border-accent text-accent"
+        }`}
+      >
+        <span aria-hidden="true">{number}</span>
+        <span
+          aria-hidden="true"
+          className={`text-sm ${dark ? "text-zinc-500" : "text-muted"}`}
+        >
+          /05
+        </span>
       </span>
       <h2 className="max-w-4xl text-3xl font-semibold tracking-tight leading-none sm:text-5xl lg:text-6xl">
         {title}
