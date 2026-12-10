@@ -44,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body
         className={`${spaceGrotesk.variable} min-w-0 overflow-x-hidden font-sans antialiased`}
         suppressHydrationWarning

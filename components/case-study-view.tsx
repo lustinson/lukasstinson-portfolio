@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { ProjectPreview } from "@/components/project-preview";
+import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import { SiteHeader } from "@/components/site-header";
 import {
   ButtonLink,
@@ -234,7 +235,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             <p className="text-xs font-semibold text-zinc-500">
               Next case study
             </p>
-            <Link
+            <SmoothScrollLink
               className="group flex min-h-30 items-center justify-between gap-6 border-b border-white/20"
               href={`/work/${nextProject.slug}`}
             >
@@ -242,7 +243,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 {nextProject.name}
               </span>
               <ArrowRightIcon className="size-11 shrink-0 text-accent-lime transition-transform group-hover:translate-x-1" />
-            </Link>
+            </SmoothScrollLink>
           </SectionShell>
         </section>
       </main>
@@ -290,7 +291,9 @@ function CaseStudySection({
     <section className="py-21 sm:py-26 lg:py-32">
       <SectionShell>
         <SectionLabel number={number} title={title} />
-        <div className={largeGap ? "mt-13" : "mt-10.5"}>{children}</div>
+        <div className={largeGap ? "mt-13" : "mt-10.5"}>
+          {children}
+        </div>
       </SectionShell>
     </section>
   );

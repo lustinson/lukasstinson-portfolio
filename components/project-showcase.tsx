@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -10,6 +9,7 @@ import {
   SparkIcon,
 } from "@/components/icons";
 import { ProjectPreview } from "@/components/project-preview";
+import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import {
   iconLinkClass,
   projectPreviewBackgroundClass,
@@ -70,7 +70,7 @@ function FeaturedProject({ project }: { project: Project }) {
         <TechnologyList project={project} />
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-auto lg:pt-9">
-          <Link
+          <SmoothScrollLink
             className={primaryButtonClass}
             href={`/work/${project.slug}`}
             onClick={() =>
@@ -84,7 +84,7 @@ function FeaturedProject({ project }: { project: Project }) {
             <ArrowRightIcon
               className={`${iconLinkClass} group-hover:translate-x-1`}
             />
-          </Link>
+          </SmoothScrollLink>
           {project.liveUrl && (
             <a
               className={secondaryButtonClass}
@@ -128,7 +128,7 @@ function SupportingProject({ project }: { project: Project }) {
         <TechnologyList project={project} />
 
         <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-auto sm:pt-8">
-          <Link
+          <SmoothScrollLink
             className={primaryButtonClass}
             href={`/work/${project.slug}`}
             onClick={() =>
@@ -142,7 +142,7 @@ function SupportingProject({ project }: { project: Project }) {
             <ArrowRightIcon
               className={`${iconLinkClass} group-hover:translate-x-1`}
             />
-          </Link>
+          </SmoothScrollLink>
           {project.liveUrl && (
             <a
               className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-semibold text-muted transition-colors hover:text-foreground"
@@ -207,7 +207,7 @@ function ProjectImageLink({
   className: string;
 }) {
   return (
-    <Link
+    <SmoothScrollLink
       className={`relative grid min-w-0 overflow-hidden p-7 focus-visible:-outline-offset-4 sm:px-11 sm:py-9 ${
         projectPreviewBackgroundClass
       } ${className}`}
@@ -220,7 +220,7 @@ function ProjectImageLink({
       }
     >
       <ProjectPreview project={project} />
-    </Link>
+    </SmoothScrollLink>
   );
 }
 

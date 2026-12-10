@@ -182,15 +182,14 @@ export default function PortfolioHome() {
               {services.map((service, index) => {
                 const Icon = serviceIcons[index];
                 return (
-                  <Reveal key={service.id} delay={index * 70}>
+                  <Reveal key={service.id} delay={index * 0.07}>
                     <article className="flex min-h-96 h-full flex-col rounded-2xl border border-line bg-background p-7 transition duration-200 hover:-translate-y-1 hover:border-accent/45 lg:p-6">
-                      <div className="flex items-center justify-between text-xs font-semibold text-muted">
-                        <span>{service.number}</span>
-                        <Icon className="size-8 text-accent" />
+                      <div className="flow-root">
+                        <Icon className="float-right ml-4 size-8 text-accent" />
+                        <h3 className="max-w-xs text-2xl font-semibold leading-snug tracking-tight lg:text-3xl">
+                          {service.title}
+                        </h3>
                       </div>
-                      <h3 className="mt-11 max-w-xs text-2xl font-semibold tracking-tight leading-snug lg:text-3xl">
-                        {service.title}
-                      </h3>
                       <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
                         {service.description}
                       </p>
@@ -321,7 +320,7 @@ export default function PortfolioHome() {
                 aria-label="Professional experience"
               >
                 {experience.map((item, index) => (
-                  <Reveal key={item.id} delay={index * 55}>
+                  <Reveal key={item.id} delay={index * 0.055}>
                     <article className="relative pb-14 pl-8">
                       <span
                         className={`absolute left-0 top-2 size-3 rounded-full border-[3px] border-background ${
@@ -474,7 +473,7 @@ export default function PortfolioHome() {
 
             <div className="mt-14 grid border-t border-line sm:grid-cols-2">
               {skillGroups.map((group, index) => (
-                <Reveal key={group.name} delay={index * 45}>
+                <Reveal key={group.name} delay={index * 0.045}>
                   <article
                     className={`grid min-h-65 grid-cols-10 gap-4 border-b border-line py-7 sm:px-7 ${
                       index % 2 === 0 ? "sm:border-r" : ""

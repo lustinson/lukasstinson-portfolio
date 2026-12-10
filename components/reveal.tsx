@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import type { ReactNode } from "react";
 
 interface RevealProps {
   children: ReactNode;
@@ -9,41 +10,22 @@ interface RevealProps {
 }
 
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      element.classList.add("reveal--visible");
-      return;
-    }
-
-    element.style.setProperty("--reveal-delay", `${delay}ms`);
-    element.classList.add("reveal--pending");
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        element.classList.add("reveal--visible");
-        observer.unobserve(element);
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [delay]);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div ref={ref} className={`reveal ${className}`.trim()}>
+    <motion.div
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.8,
+        delay: reduceMotion ? 0 : delay,
+        ease: "easeOut",
+      }}
+      viewport={{ once: true, margin: "-10%" }}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }
 

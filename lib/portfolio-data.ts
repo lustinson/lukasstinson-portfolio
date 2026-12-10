@@ -14,7 +14,6 @@ export interface ExperienceItem {
 export const services = [
   {
     id: "automation",
-    number: "01",
     title: "Workflow Automation & Connections",
     description:
       "Connect the tools you already use so information moves on its own and your team has fewer repetitive tasks to chase.",
@@ -23,7 +22,6 @@ export const services = [
   },
   {
     id: "applications",
-    number: "02",
     title: "Custom Business Software",
     description:
       "Replace spreadsheet workarounds and disconnected software with one dependable tool shaped around how your business runs.",
@@ -32,7 +30,6 @@ export const services = [
   },
   {
     id: "data",
-    number: "03",
     title: "Data & Reporting You Can Trust",
     description:
       "Bring scattered information together so reporting is easier to trust and no one has to rebuild the same numbers by hand.",
@@ -41,7 +38,6 @@ export const services = [
   },
   {
     id: "ai",
-    number: "04",
     title: "Practical AI, Where It Helps",
     description:
       "Use AI for a specific, worthwhile task that reduces effort without adding another complicated tool to manage.",
