@@ -76,7 +76,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             </div>
 
             <div
-              className={`relative mt-14 grid overflow-hidden rounded-3xl border border-foreground/10 p-5 pb-13 sm:mt-18 sm:px-13 sm:py-14 sm:pb-18 lg:mt-20 lg:px-21 lg:py-18 lg:pb-25 ${projectPreviewBackgroundClass}`}
+              className={`relative mt-14 grid overflow-hidden rounded-3xl border border-foreground/10 p-5 sm:mt-18 sm:px-13 sm:py-14 lg:mt-20 lg:px-21 lg:py-18 ${projectPreviewBackgroundClass}`}
             >
               <ProjectPreview project={project} variant="case-study" />
             </div>

@@ -276,6 +276,8 @@ export const projects: Project[] = [
       "AWS Lambda",
       "AWS CDK",
     ],
+    desktopPreview: "/projects/8twelve-mortgage-desktop.png",
+    desktopPreviewAspect: "16/9",
     previewTone: "navy",
     caseStudy: {
       description:
