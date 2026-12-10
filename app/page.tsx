@@ -45,9 +45,9 @@ const structuredData = {
     "@type": "Person",
     name: site.name,
     url: site.url,
-    jobTitle: "Software Developer",
+    jobTitle: "Software Developer and Technology Consultant",
     description:
-      "Software developer with experience in full-stack development, cloud infrastructure, data engineering, and AWS.",
+      "Software developer and technology consultant building custom applications, integrations, data systems, automation, and practical AI for small businesses.",
     email: site.email,
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -72,6 +72,9 @@ const structuredData = {
       "Cloud Infrastructure",
       "Data Engineering",
       "Full Stack Development",
+      "Business Automation",
+      "Software Integrations",
+      "Practical AI",
       "Next.js",
       "PostgreSQL",
       "Python",

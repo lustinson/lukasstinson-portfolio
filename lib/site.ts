@@ -1,15 +1,15 @@
 export const site = {
   name: "Lukas Stinson",
-  title: "Lukas Stinson | Software Developer",
+  title: "Lukas Stinson | Software Developer & Technology Consultant",
   description:
-    "Explore Lukas Stinson's experience in full-stack development, cloud infrastructure, data engineering, AWS, and software projects in Canada.",
+    "Lukas Stinson builds custom software, integrations, data systems, automation, and practical AI for small businesses in Victoria, BC.",
   url: "https://lukasstinson.com",
   email: "stinser01@gmail.com",
   linkedIn: "https://www.linkedin.com/in/lukasstinson422/",
   gitHub: "https://github.com/lustinson",
   image: {
     path: "/og.png",
-    alt: "Lukas Stinson, software developer",
+    alt: "Lukas Stinson, software developer and technology consultant",
     width: 1024,
     height: 1024,
   },
@@ -18,9 +18,13 @@ export const site = {
 export const siteKeywords = [
   "Lukas Stinson",
   "Software Developer",
+  "Technology Consultant",
   "Full Stack Developer",
+  "Business Automation",
+  "Software Integrations",
   "Cloud Infrastructure",
   "Data Engineering",
+  "Practical AI",
   "AWS",
   "AWS Certified Solutions Architect - Associate",
   "TypeScript",

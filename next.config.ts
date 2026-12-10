@@ -8,6 +8,7 @@ const assetHost = apiHost.replace(".i.posthog.com", "-assets.i.posthog.com");
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  allowedDevOrigins: ["192.168.*.*"],
   experimental: {
     agentUpgrade: false,
   },

@@ -1,774 +1,604 @@
-'use client';
+import Image from "next/image";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  BoltIcon,
+  CodeIcon,
+  DatabaseIcon,
+  MailIcon,
+  SparkIcon,
+} from "@/components/icons";
+import { ProjectShowcase } from "@/components/project-showcase";
+import { Reveal } from "@/components/reveal";
+import { SiteHeader } from "@/components/site-header";
+import {
+  BrandMark,
+  ButtonLink,
+  iconLinkClass,
+  SectionShell,
+  sectionKickerClass,
+  sectionShellClass,
+  textLinkStrongClass,
+} from "@/components/ui";
+import {
+  certification,
+  education,
+  experience,
+  projects,
+  services,
+  skillGroups,
+} from "@/lib/portfolio-data";
+import { site } from "@/lib/site";
 
-import { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
-import { capturePostHogEvent } from '@/lib/posthog-client';
-import { site } from '@/lib/site';
-
-interface TimelineItem {
-  id: string;
-  type: 'experience' | 'project';
-  title: string;
-  organization: string;
-  location?: string;
-  startDate: string;
-  endDate: string;
-  description: string[];
-  highlights?: string;
-}
-
-interface Education {
-  degree: string;
-  institution: string;
-  location: string;
-  startDate: string;
-  endDate: string;
-  description: string[];
-  keyCoursework: string[];
-}
-
-interface Certification {
-  id: string;
-  name: string;
-  issuer: string;
-  issueDate: string;
-  verificationUrl: string;
-  badgePath?: string;
-  credentialId?: string;
-}
-
-const educationData: Education = {
-  degree: 'Bachelor of Computer Science',
-  institution: 'University of Victoria',
-  location: 'Victoria, BC',
-  startDate: '2019-09',
-  endDate: '2024-05',
-  description: [
-    'Developed expertise in computer architecture, operating systems, algorithms and data structures, and programming techniques',
-    'Expanded knowledge in artificial intelligence concepts, search algorithms, agent-based systems, and constraint satisfaction problems',
-    'Introduced to supervised machine learning algorithms and model training/testing methodologies, including SVM classifiers and regression techniques',
-    'Acquired proficiency in Git version control while utilizing Python and C programming languages'
-  ],
-  keyCoursework: [
-    'Music Information Retrieval (CSC475)',
-    'Data Mining (SENG474)',
-    'Intro to Artificial Intelligence (CSC421)',
-    'Computer Architecture (CSC350)',
-    'Digital Logic (CSC355)',
-    'Operating Systems (CSC360)',
-    'Computer Communications and Networks (CSC361)'
-  ]
-};
-
-const certificationsData: Certification[] = [
-  {
-    id: 'aws-saa',
-    name: 'AWS Certified Solutions Architect - Associate',
-    issuer: 'Amazon Web Services (AWS)',
-    issueDate: '2026-02',
-    verificationUrl: 'https://www.credly.com/badges/531e91de-9036-4d21-a258-7ca1e1daa68a',
-    badgePath: '/aws-solutions-architect-associate.png',
-  },
+const capabilities = [
+  { label: "Full-stack development", icon: CodeIcon },
+  { label: "Data & integrations", icon: DatabaseIcon },
+  { label: "Automation", icon: BoltIcon },
+  { label: "Practical AI", icon: SparkIcon },
 ];
 
-const timelineData: TimelineItem[] = [
-  {
-    id: '11',
-    type: 'project' as const,
-    title: 'KOM Radar',
-    organization: 'Personal Project',
-    startDate: '2026-03',
-    endDate: 'present',
-    description: [
-      'Full-stack web app analyzing nearby Strava segments and predicting which KOM records are within reach based on real power output',
-      'Built with Next.js 15, React 19, and TypeScript with Strava OAuth 2.0 and encrypted HTTP-only sessions',
-      'Implemented physics-based power model calculating watts required for each segment using aerodynamic drag, rolling resistance, and real-time weather',
-      'Deployed on Vercel with pure domain functions for all power curve and analysis logic, no database for v1, and on-demand Strava API data'
-    ],
-    highlights: 'Rebuilt production Python analysis script into a stateless MVP with real OAuth, live weather integration, and sliding window algorithms for power curve computation'
-  },
-  {
-    id: '10',
-    type: 'experience' as const,
-    title: 'Full Stack Developer',
-    organization: 'Buildwithdave.com',
-    location: 'Victoria, BC',
-    startDate: '2025-12',
-    endDate: 'present',
-    description: [
-      'Currently working as part of a 3-person early-stage startup team, contributing across the stack to bring a new product to market and support user growth and fundraising efforts',
-      'Owning and shipping production features across a React/TypeScript frontend and Go backend',
-      'Optimizing the marketing website, implementing SEO best practices to improve discoverability and conversion'
-    ],
-  },
-  {
-    id: '9',
-    type: 'experience' as const,
-    title: 'Web Developer',
-    organization: 'DontBonk.ca',
-    location: undefined,
-    startDate: '2026-01',
-    endDate: 'present',
-    description: [
-      'Designed and deployed a production marketing website for an endurance sports nutrition startup',
-      'Managed end-to-end deployment, domain configuration, and hosting',
-      'Continuing to iterate on product launch functionality and feature updates'
-    ],
-  },
-  {
-    id: '8',
-    type: 'experience' as const,
-    title: 'Software Developer',
-    organization: '8Twelve Mortgage Corp.',
-    location: 'Toronto, ON',
-    startDate: '2023-05',
-    endDate: '2025-11',
-    description: [
-      'Promoted from Intern to Full-Time',
-      'Designed and maintained ETL pipelines using AWS Glue to clean, normalize, and transform large PostgreSQL datasets used for analytics, dashboards, and regulatory reporting',
-      'Developed new partner lead ingestion integrations and migrated legacy ingestion pipelines, improving throughput and strengthening the INFIN8 CRM\'s data accuracy',
-      'Led the migration of the company\'s reporting platform from Power BI to AWS QuickSight, cutting infrastructure costs by $2,500 per month',
-      'Built an automated mortgage renewal notification system for deal agents, contributing to a 50% increase in renewal leads year-over-year',
-      'Collaborated with cross-functional teams to document requirements, validate data quality, and conduct code reviews during our platform migration'
-    ],
-  },
-  {
-    id: '6',
-    type: 'project' as const,
-    title: 'MIR Automated DJ Software',
-    organization: 'Music Information Retrieval (CSC475)',
-    startDate: '2024-01',
-    endDate: '2024-04',
-    description: [
-      'Designed and developed an MIR program that renders a crossfade between songs by analyzing two songs and finding optimal transition points',
-      'Utilized MIR Python libraries such as Librosa and Pydub for beat tracking, beat matching, and tempo matching',
-    ],
-    highlights: 'Received a final grade of 99% over 2 progress reports, final report, and final presentation'
-  },
-  {
-    id: '5',
-    type: 'experience' as const,
-    title: 'Software Developer (Intern)',
-    organization: 'Trellis Corp.',
-    location: 'Kanata, ON',
-    startDate: '2022-05',
-    endDate: '2022-11',
-    description: [
-      'Developed a comprehensive Python unit test suite for seamless integration of a new e-commerce channel',
-      'Utilized a Django REST framework to design and implement a sophisticated data collection and analysis tool, allowing for a new stream of revenue'
-    ],
-  },
-  {
-    id: '4',
-    type: 'project' as const,
-    title: 'Building an OS',
-    organization: 'Operating Systems (CSC360)',
-    startDate: '2022-01',
-    endDate: '2022-04',
-    description: [
-      'Developed a \'train\' scheduler that represents a CPU scheduler that allocates \'loading\' and \'travel\' times between trains using shared tracks and stations by utilizing priority queues',
-      'Designed a file system with basic repository traversal and execution',
-      'Implemented asynchronous processing functionality'
-    ],
-  },
-  {
-    id: '3',
-    type: 'experience' as const,
-    title: 'Software Developer (Intern)',
-    organization: 'Napoleon',
-    location: 'Barrie, ON',
-    startDate: '2021-05',
-    endDate: '2021-08',
-    description: [
-      'Collaborated with the IT team in a large-scale ERP/data migration project, providing critical assistance throughout the implementation process',
-      'Applied SQL skills to create mapping tables, load data, and generate barcodes for products, ensuring seamless data integration and streamlined operations'
-    ],
-  },
-  {
-    id: '2',
-    type: 'project' as const,
-    title: 'Blackjack Application',
-    organization: 'Personal Project',
-    startDate: '2020-05',
-    endDate: '2020-05',
-    description: [
-      'Created an engaging blackjack application using Java in IntelliJ IDEA',
-      'Utilized software engineering best practices to ensure optimal functionality and user experience'
-    ],
-  },
-  {
-    id: '1',
-    type: 'project' as const,
-    title: 'Computer Store Application',
-    organization: 'Personal Project',
-    startDate: '2020-02',
-    endDate: '2020-02',
-    description: [
-      'Built a comprehensive user interface and backend system for a computer parts store using Java in IntelliJ IDEA',
-      'Implemented inventory management and shopping cart functionality'
-    ],
-  },
-].sort((a, b) => Number(b.id) - Number(a.id));
+const serviceIcons = [BoltIcon, CodeIcon, DatabaseIcon, SparkIcon];
 
-const formatDate = (dateString: string) => {
-  if (dateString.toLowerCase() === 'present') {
-    return 'Present';
-  }
-  const [year, month] = dateString.split('-');
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-};
+const formatExperienceDate = (date: string) =>
+  new Date(`${date}-01T12:00:00`).toLocaleDateString("en-CA", {
+    month: "short",
+    year: "numeric",
+  });
 
-const formatMonthYear = (dateString: string) => {
-  const [year, month] = dateString.split('-');
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-};
-
-const domainPattern = /(?:^https?:\/\/|\.(?:com|org|net|io|ca|dev|ai|co|edu|gov|us|uk)\b)/i;
-
-const getOrganizationUrl = (organization: string) => {
-  if (!domainPattern.test(organization)) {
-    return null;
-  }
-
-  return /^https?:\/\//i.test(organization)
-    ? organization
-    : `https://${organization.toLowerCase()}`;
-};
-
-const getTypeColor = (type: string) => {
-  switch (type) {
-    case 'experience':
-      return 'bg-blue-500 dark:bg-blue-600';
-    case 'project':
-      return 'bg-purple-500 dark:bg-purple-600';
-    default:
-      return 'bg-gray-500';
-  }
-};
-
-const getTypeBadgeColor = (type: string) => {
-  switch (type) {
-    case 'experience':
-      return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
-    case 'project':
-      return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200';
-    default:
-      return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
-  }
-};
+const sectionTitleClass =
+  "max-w-4xl text-4xl font-semibold tracking-[-0.05em] leading-none sm:text-5xl lg:text-6xl";
 
 export default function PortfolioHome() {
-  const [filter, setFilter] = useState<'all' | 'experience' | 'project'>('all');
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const certificationsRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const [headerHidden, setHeaderHidden] = useState(false);
-  const headerHeightRef = useRef(0);
-  const headerHiddenRef = useRef(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!certificationsRef.current || !headerRef.current) return;
-
-      // Only hide header on mobile (< 640px)
-      const isMobile = window.innerWidth < 640;
-      if (!isMobile) {
-        if (headerHiddenRef.current) {
-          headerHiddenRef.current = false;
-          setHeaderHidden(false);
-        }
-        return;
-      }
-
-      const timelineRect = certificationsRef.current.getBoundingClientRect();
-      const headerRect = headerRef.current.getBoundingClientRect();
-      
-      // Store header height when visible
-      if (headerRect.height > 0) {
-        headerHeightRef.current = headerRect.height;
-      }
-      
-      // Hide when section reaches header bottom, show when 30px above (hysteresis)
-      const threshold = headerHiddenRef.current ? headerHeightRef.current - 30 : headerHeightRef.current;
-      const shouldHide = timelineRect.top <= threshold;
-      
-      if (shouldHide !== headerHiddenRef.current) {
-        headerHiddenRef.current = shouldHide;
-        setHeaderHidden(shouldHide);
-      }
-    };
-
-    window.addEventListener('resize', handleScroll);
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, []);
-
-  const filteredData = filter === 'all' 
-    ? timelineData 
-    : timelineData.filter(item => item.type === filter);
-  const primaryCertification = certificationsData[0];
-
-  const handleFilterChange = (newFilter: 'all' | 'experience' | 'project') => {
-    capturePostHogEvent('timeline_filter_changed', { filter: newFilter, previous_filter: filter });
-    setFilter(newFilter);
-    // Scroll to timeline section with smooth behavior
-    setTimeout(() => {
-      timelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100);
-  };
-
   return (
-    <div 
-      className="min-h-screen font-sans bg-cover bg-center bg-fixed bg-no-repeat"
-      style={{
-        backgroundImage: 'url(https://coolbackgrounds.imgix.net/4lBzkVBmJ0qvFJ90SJHEdV/7645fc49f7f1fb4a8c31a94fc4c97f4d/black-particles-background.png?w=3840&q=60&auto=format,compress)',
-        backgroundColor: '#000'
-      }}
-    >
-      {/* Header */}
-      <header 
-        ref={headerRef}
-        className={`bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800 sticky top-0 z-10 transition-transform duration-300 ease-in-out ${
-          headerHidden ? '-translate-y-full' : 'translate-y-0'
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
-                Lukas Stinson
-              </h1>
-              <p className="text-zinc-600 dark:text-zinc-400 mt-1">
-                Software Developer
+    <>
+      <SiteHeader />
+      <main>
+        <section
+          id="top"
+          className={`${sectionShellClass} py-14 sm:py-18 lg:relative lg:py-12`}
+          aria-labelledby="hero-title"
+        >
+          <div className="flow-root lg:pr-80">
+            <p className="mb-8 flex items-center gap-2.5 text-sm font-semibold text-muted">
+              <span
+                className="size-2.5 rounded-full bg-accent-lime shadow-[0_0_0_5px_rgb(199_243_107/0.24)]"
+                aria-hidden="true"
+              />
+              Software / Automation / Consulting
+            </p>
+            <h1
+              id="hero-title"
+              className="max-w-3xl text-5xl font-semibold tracking-[-0.065em] leading-[0.95] sm:text-6xl lg:text-7xl"
+            >
+              I build software that helps small businesses{" "}
+              <span className="text-accent">work smarter.</span>
+            </h1>
+            <div className="mt-7 flex items-center gap-4 lg:block">
+              <p className="min-w-0 flex-1 text-lg leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-xl">
+                Custom applications, thoughtful integrations, data systems, and
+                practical automation.
               </p>
-              <p className="text-zinc-600 dark:text-zinc-400">
-                Full-stack development, cloud infrastructure, data engineering, and AWS
-              </p>
-              <div className="flex gap-4 mt-2 text-sm">
-                <a 
-                  href={`mailto:${site.email}`}
-                  onClick={() => capturePostHogEvent('contact_link_clicked', { link_type: 'email' })}
-                  className="text-blue-600 dark:text-blue-400 hover:underline"
-                >
-                  {site.email}
-                </a>
-                <a 
-                  href={site.linkedIn}
-                  onClick={() => capturePostHogEvent('contact_link_clicked', { link_type: 'linkedin' })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 dark:text-blue-400 hover:underline"
-                >
-                  LinkedIn
-                </a>
-                <a 
-                  href={site.gitHub}
-                  onClick={() => capturePostHogEvent('contact_link_clicked', { link_type: 'github' })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 dark:text-blue-400 hover:underline"
-                >
-                  GitHub
-                </a>
-              </div>
-            </div>
-            
-            {/* Timeline filter */}
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-medium text-left sm:text-right uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                My Timeline
-              </span>
-              <div className="flex gap-2 rounded-xl bg-zinc-100/80 dark:bg-zinc-800/80 p-1.5 border border-zinc-200/80 dark:border-zinc-700/80">
-                <button
-                  onClick={() => handleFilterChange('all')}
-                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center ${
-                    filter === 'all'
-                      ? 'bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900 shadow-sm'
-                      : 'text-zinc-600 hover:bg-zinc-200/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-700/80 dark:hover:text-zinc-100'
-                  }`}
-                >
-                  All
-                </button>
-                <button
-                  onClick={() => handleFilterChange('experience')}
-                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center ${
-                    filter === 'experience'
-                      ? 'bg-blue-600 text-white dark:bg-blue-600 shadow-sm'
-                      : 'text-blue-600 hover:bg-blue-100 dark:text-blue-400 dark:hover:bg-blue-900/50'
-                  }`}
-                >
-                  Experience
-                </button>
-                <button
-                  onClick={() => handleFilterChange('project')}
-                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center ${
-                    filter === 'project'
-                      ? 'bg-purple-600 text-white dark:bg-purple-600 shadow-sm'
-                      : 'text-purple-600 hover:bg-purple-100 dark:text-purple-400 dark:hover:bg-purple-900/50'
-                  }`}
-                >
-                  Projects
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Floating filter bar visible when header is hidden */}
-      <div className={`fixed top-0 left-0 right-0 z-10 transition-transform duration-300 ease-in-out ${headerHidden ? 'translate-y-0' : '-translate-y-full'}`}>
-        <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-left sm:text-right uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                My Timeline
-              </span>
-              <div className="flex gap-2 rounded-xl bg-zinc-100/80 dark:bg-zinc-800/80 p-1.5 border border-zinc-200/80 dark:border-zinc-700/80">
-                <button
-                  onClick={() => handleFilterChange('all')}
-                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center ${
-                    filter === 'all'
-                      ? 'bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900 shadow-sm'
-                      : 'text-zinc-600 hover:bg-zinc-200/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-700/80 dark:hover:text-zinc-100'
-                  }`}
-                >
-                  All
-                </button>
-                <button
-                  onClick={() => handleFilterChange('experience')}
-                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center ${
-                    filter === 'experience'
-                      ? 'bg-blue-600 text-white dark:bg-blue-600 shadow-sm'
-                      : 'text-blue-600 hover:bg-blue-100 dark:text-blue-400 dark:hover:bg-blue-900/50'
-                  }`}
-                >
-                  Experience
-                </button>
-                <button
-                  onClick={() => handleFilterChange('project')}
-                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center ${
-                    filter === 'project'
-                      ? 'bg-purple-600 text-white dark:bg-purple-600 shadow-sm'
-                      : 'text-purple-600 hover:bg-purple-100 dark:text-purple-400 dark:hover:bg-purple-900/50'
-                  }`}
-                >
-                  Projects
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-zinc-900/75">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-          {/* Sidebar - About Section (sticky on large screens, top on mobile) */}
-          <aside className="lg:col-span-4 mb-8 lg:mb-0">
-            <div className={`lg:sticky ${headerHidden ? 'lg:top-4' : 'lg:top-40'} space-y-6 transition-all duration-300`}>
-              <div className="bg-transparent lg:bg-zinc-900/75 rounded-lg shadow-sm border border-transparent lg:border-zinc-800 p-6">
-                <h2 className="text-xl font-semibold text-zinc-50 mb-3">
-                  About me
-                </h2>
-                <div className="space-y-3 text-zinc-300 leading-relaxed text-sm">
-                  <p>
-                    I build full-stack applications and data systems with TypeScript, Python, SQL, and AWS.
-                  </p>
-                  <p>
-                    I&apos;ve helped small teams migrate platforms, build ETL pipelines, launch production integrations, and ship customer-facing features.
-                  </p>
+              <figure className="group relative m-0 w-36 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:mt-0 lg:w-72 lg:pb-10">
+                <div
+                  className="absolute right-0 top-0 h-[calc(100%-0.625rem)] w-[calc(100%-1rem)] rounded-2xl border border-accent/30 bg-accent-lime lg:h-[calc(100%-1.625rem)] lg:w-[calc(100%-1.75rem)] lg:rounded-3xl"
+                  aria-hidden="true"
+                />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-foreground/10 bg-[#c9d7e8] lg:rounded-3xl">
+                  <Image
+                    src="/intro-headshot.jpeg"
+                    alt="Lukas Stinson in the mountains in British Columbia"
+                    width={1536}
+                    height={2048}
+                    sizes="(max-width: 639px) 144px, (max-width: 1023px) 192px, 288px"
+                    className="h-full w-full object-cover object-[50%_48%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    priority
+                  />
                 </div>
-                <div className="mt-4">
-                  <h3 className="text-sm font-semibold text-zinc-50 mb-2">Technical Skills</h3>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      JavaScript/TypeScript
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      React.js
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      Python
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      SQL
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      PostgreSQL
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      MS SQL Server
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      AWS S3
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      AWS Glue
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      AWS Lambda
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      AWS CDK
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      C
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      Java
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      MongoDB
-                    </span>
-                    <span className="px-2.5 py-1 bg-zinc-800 text-zinc-300 rounded-full text-xs">
-                      Django
-                    </span>
-                  </div>
-                </div>
-                <div className="mt-4 pt-4 border-t border-zinc-800">
-                  {primaryCertification.badgePath && (
-                    <a
-                      href={primaryCertification.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block"
-                      onClick={() => capturePostHogEvent('certification_verification_clicked', { certification_id: primaryCertification.id, certification_name: primaryCertification.name, source: 'badge' })}
-                      aria-label={`View ${primaryCertification.name} credential`}
-                    >
-                      <Image
-                        src={primaryCertification.badgePath}
-                        alt={`${primaryCertification.name} badge`}
-                        width={160}
-                        height={160}
-                        className="mx-auto h-32 w-32 object-contain"
-                        priority
-                      />
-                    </a>
-                  )}
-                </div>
-              </div>
+              </figure>
             </div>
-          </aside>
-
-          {/* Main Content Area */}
-          <div className="lg:col-span-8">
-            {/* Certifications Section */}
-            <div ref={certificationsRef} className="bg-transparent lg:bg-zinc-900/75 rounded-lg shadow-sm border border-transparent lg:border-zinc-800 p-6 mb-8">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-3 h-3 rounded-full bg-orange-500 dark:bg-orange-600"></div>
-                <h2 className="text-2xl font-bold text-zinc-50">
-                  Certifications
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                {certificationsData.map((cert) => (
-                  <article key={cert.id} className="border-l-4 border-orange-500 dark:border-orange-600 pl-6">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-2">
-                      <div className="flex-1">
-                        <h3 className="text-xl font-semibold text-zinc-50">
-                          {cert.name}
-                        </h3>
-                        <p className="text-orange-400 font-medium">
-                          {cert.issuer}
-                        </p>
-                      <a
-                        href={cert.verificationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1 inline-block text-sm text-blue-400 hover:underline"
-                        onClick={() => capturePostHogEvent('certification_verification_clicked', { certification_id: cert.id, certification_name: cert.name, source: 'verify_link' })}
-                      >
-                        Verify credential
-                      </a>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="text-sm text-zinc-400 whitespace-nowrap">
-                          <time dateTime={`${cert.issueDate}-01`}>Issued {formatMonthYear(cert.issueDate)}</time>
-                        </div>
-                        {cert.badgePath && (
-                          <Image
-                            src={cert.badgePath}
-                            alt={`${cert.name} badge`}
-                            width={84}
-                            height={84}
-                            className="h-16 w-16 sm:h-20 sm:w-20 rounded-sm object-contain"
-                          />
-                        )}
-                    </div>
-                  </div>
-                  </article>
-                ))}
-              </div>
+            <div className="clear-both mt-6 grid grid-cols-2 gap-3 sm:flex sm:gap-3">
+              <ButtonLink
+                className="min-w-0 !gap-2 !px-2 !text-xs sm:w-auto sm:!gap-3.5 sm:!px-6 sm:!text-base"
+                href="#work"
+              >
+                Explore my work
+                <ArrowRightIcon className={iconLinkClass} />
+              </ButtonLink>
+              <ButtonLink
+                className="min-w-0 !px-2 !text-xs sm:w-auto sm:!px-6 sm:!text-base"
+                variant="secondary"
+                href={`mailto:${site.email}`}
+              >
+                Get in touch
+              </ButtonLink>
             </div>
-
-            {/* Education Section */}
-            <div className="bg-transparent lg:bg-zinc-900/75 rounded-lg shadow-sm border border-transparent lg:border-zinc-800 p-6 mb-8">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-3 h-3 rounded-full bg-green-500 dark:bg-green-600"></div>
-            <h2 className="text-2xl font-bold text-zinc-50">
-              Education
-            </h2>
+            <dl className="mt-10 grid grid-cols-2 gap-5 border-t border-line pt-5">
+              <div className="grid gap-1">
+                <dt className="text-xs font-semibold text-muted">Based in</dt>
+                <dd className="m-0 text-sm font-semibold tracking-tight">
+                  Victoria, BC
+                </dd>
+              </div>
+              <div className="grid gap-1">
+                <dt className="text-xs font-semibold text-muted">
+                  Working across
+                </dt>
+                <dd className="m-0 text-sm font-semibold tracking-tight">
+                  Software, data & cloud
+                </dd>
+              </div>
+            </dl>
           </div>
-          
-          <div className="border-l-4 border-green-500 dark:border-green-600 pl-6">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+        </section>
+
+        <section
+          className={`${sectionShellClass} mb-14 mt-4 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-card sm:grid-cols-4`}
+          aria-label="Capabilities"
+        >
+          {capabilities.map(({ label, icon: Icon }, index) => (
+            <div
+              key={label}
+              className={`flex min-h-22 items-center gap-3 p-4 text-sm font-semibold tracking-tight ${
+                index % 2 === 0 ? "border-r border-line" : ""
+              } ${index < 2 ? "border-b border-line sm:border-b-0" : ""} sm:justify-center sm:border-r sm:last:border-r-0`}
+            >
+              <Icon className="size-5 shrink-0 text-accent" />
+              <span>{label}</span>
+            </div>
+          ))}
+        </section>
+
+        <section
+          id="work"
+          className="scroll-mt-[82px] bg-surface-soft py-22 lg:py-28"
+          aria-labelledby="work-title"
+        >
+          <SectionShell>
+            <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(18.75rem,0.7fr)] lg:items-end lg:gap-18">
               <div>
-                <h3 className="text-xl font-semibold text-zinc-50">
-                  {educationData.degree}
-                </h3>
-                <p className="text-green-600 dark:text-green-400 font-medium">
-                  {educationData.institution}
-                </p>
-                <p className="text-sm text-zinc-400">
-                  {educationData.location}
-                </p>
+                <p className={sectionKickerClass}>Selected work</p>
+                <h2 id="work-title" className={sectionTitleClass}>
+                  Software built around the{" "}
+                  <span className="text-accent">real work.</span>
+                </h2>
               </div>
-              <div className="text-sm text-zinc-400 whitespace-nowrap">
-                <time dateTime={educationData.startDate}>{formatDate(educationData.startDate)}</time>
-                {' - '}
-                <time dateTime={educationData.endDate}>{formatDate(educationData.endDate)}</time>
-              </div>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
+                A focused set of commerce, product, data, and cloud projects
+                where thoughtful engineering helps a business move forward.
+              </p>
             </div>
+            <ProjectShowcase projects={projects} />
+          </SectionShell>
+        </section>
 
-            <ul className="space-y-2 text-zinc-300 mb-4">
-              {educationData.description.map((desc, idx) => (
-                <li key={idx} className="flex gap-2 items-start">
-                  <span className="text-zinc-600 leading-[1.75rem]">•</span>
-                  <span className="flex-1">{desc}</span>
-                </li>
-              ))}
-            </ul>
+        <section
+          id="services"
+          className="scroll-mt-[82px] bg-card py-22 lg:py-28"
+          aria-labelledby="services-title"
+        >
+          <SectionShell>
+            <Reveal>
+              <div className="max-w-5xl">
+                <p className={sectionKickerClass}>How I can help</p>
+                <h2 id="services-title" className={sectionTitleClass}>
+                  Practical technology for the way your{" "}
+                  <span className="text-accent">business actually works.</span>
+                </h2>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+                  Start with the operational problem, then choose the lightest
+                  dependable system that solves it.
+                </p>
+              </div>
+            </Reveal>
 
-            <div className="pt-4 border-t border-zinc-800">
-              <h4 className="text-sm font-semibold text-zinc-50 mb-2">
-                Key Coursework
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {educationData.keyCoursework.map((course, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2 py-1 bg-green-900 text-green-200 rounded text-xs"
+            <div className="mt-13 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {services.map((service, index) => {
+                const Icon = serviceIcons[index];
+                return (
+                  <Reveal key={service.id} delay={index * 70}>
+                    <article className="flex min-h-96 h-full flex-col rounded-2xl border border-line bg-background p-7 transition duration-200 hover:-translate-y-1 hover:border-accent/45 lg:p-6">
+                      <div className="flex items-center justify-between text-xs font-semibold text-muted">
+                        <span>{service.number}</span>
+                        <Icon className="size-8 text-accent" />
+                      </div>
+                      <h3 className="mt-11 max-w-xs text-2xl font-semibold tracking-tight leading-snug lg:text-3xl">
+                        {service.title}
+                      </h3>
+                      <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
+                        {service.description}
+                      </p>
+                      <details className="mt-5">
+                        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
+                          How I approach it
+                        </summary>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">
+                          {service.detail}
+                        </p>
+                      </details>
+                      <a
+                        className={`group mt-auto pt-6 ${textLinkStrongClass}`}
+                        href={`mailto:${site.email}?subject=${encodeURIComponent(service.title)}`}
+                      >
+                        Discuss this service
+                        <ArrowUpRightIcon className={iconLinkClass} />
+                      </a>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </SectionShell>
+        </section>
+
+        <section
+          id="about"
+          className="scroll-mt-[82px] bg-foreground py-22 text-white lg:py-28"
+          aria-labelledby="about-title"
+        >
+          <SectionShell>
+            <Reveal className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(18.75rem,0.85fr)] lg:gap-x-20">
+              <div className="lg:col-span-2">
+                <p className={`${sectionKickerClass} text-accent-lime`}>
+                  A clear point of view
+                </p>
+                <h2
+                  id="about-title"
+                  className="max-w-5xl text-5xl font-semibold tracking-[-0.06em] leading-none sm:text-6xl lg:text-7xl"
+                >
+                  Good software removes friction. It does not add ceremony.
+                </h2>
+              </div>
+              <div className="max-w-3xl self-start text-lg leading-relaxed tracking-tight text-zinc-300 sm:text-xl">
+                <p>
+                  I&apos;m a software developer who enjoys the point where
+                  operations, data, and a real user problem meet.
+                </p>
+                <p className="mt-6">
+                  My work spans customer-facing products, internal tools, cloud
+                  infrastructure, integrations, and data pipelines. I&apos;m
+                  comfortable moving from requirements to implementation and
+                  deployment, with the people using the system kept in view.
+                </p>
+                <p className="mt-6">
+                  The goal is practical: leave the business with software that
+                  is understandable, maintainable, and useful in day-to-day
+                  work.
+                </p>
+              </div>
+              <div
+                className="border-t border-white/20"
+                aria-label="How I work"
+              >
+                {[
+                  [
+                    "01",
+                    "Start with the workflow",
+                    "Understand the handoffs, constraints, and actual point of friction.",
+                  ],
+                  [
+                    "02",
+                    "Build for the operator",
+                    "Make the important path clear, dependable, and pleasant to use.",
+                  ],
+                  [
+                    "03",
+                    "Leave a maintainable system",
+                    "Use proven tools, explicit decisions, and a deployment the team can own.",
+                  ],
+                ].map(([number, title, description]) => (
+                  <div
+                    key={number}
+                    className="grid gap-2 border-b border-white/20 py-6 lg:grid-cols-[2.375rem_0.85fr_1fr] lg:items-start lg:gap-4"
                   >
-                    {course}
-                  </span>
+                    <span className="text-xs font-semibold text-accent-lime">
+                      {number}
+                    </span>
+                    <strong className="text-lg font-semibold">{title}</strong>
+                    <p className="m-0 text-sm leading-relaxed text-zinc-400">
+                      {description}
+                    </p>
+                  </div>
                 ))}
               </div>
+            </Reveal>
+          </SectionShell>
+        </section>
+
+        <section
+          id="experience"
+          className="scroll-mt-[82px] bg-background py-22 lg:py-28"
+          aria-labelledby="experience-title"
+        >
+          <SectionShell>
+            <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(18.75rem,0.7fr)] lg:items-end lg:gap-18">
+              <div>
+                <p className={sectionKickerClass}>
+                  Experience & qualifications
+                </p>
+                <h2 id="experience-title" className={sectionTitleClass}>
+                  A track record across product, data, and{" "}
+                  <span className="text-accent">cloud.</span>
+                </h2>
               </div>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
+                Full-stack delivery, data engineering, integrations, and
+                infrastructure work across startups, established businesses,
+                and team environments.
+              </p>
             </div>
-          </div>
 
-            {/* Timeline */}
-            <div ref={timelineRef} className="mb-6 scroll-mt-38 lg:scroll-mt-40">
-              <h2 className="text-2xl font-bold text-zinc-50 mb-6">
-                Experience & Projects
-              </h2>
-            </div>
-            
-            <div className="relative">
-              {/* Vertical line */}
-              <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-zinc-700"></div>
-
-              {/* Timeline items */}
-              <div className="space-y-8">
-                {filteredData.map((item) => (
-                  <article key={item.id} className="relative pl-20 group">
-                    {/* Timeline dot */}
-                    <div
-                      className={`absolute left-6 top-2 w-5 h-5 rounded-full border-4 border-black ${getTypeColor(
-                        item.type
-                      )} group-hover:scale-125 transition-transform`}
-                    ></div>
-
-                    {/* Card */}
-                    <div className="bg-transparent lg:bg-zinc-900/75 rounded-lg shadow-sm border border-transparent lg:border-zinc-800 p-6 hover:shadow-md transition-shadow">
-                      {(() => {
-                        const organizationUrl = getOrganizationUrl(item.organization);
-
-                        return (
-                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span
-                              className={`px-2 py-1 rounded text-xs font-medium uppercase ${getTypeBadgeColor(
-                                item.type
-                              )}`}
-                            >
-                              {item.type}
-                            </span>
-                          </div>
-                          <h3 className="text-xl font-semibold text-zinc-50">
-                            {item.title}
-                          </h3>
-                          <p className="text-blue-600 dark:text-blue-400 font-medium">
-                            {organizationUrl ? (
-                              <a 
-                                href={organizationUrl}
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="hover:underline"
-                                onClick={() => capturePostHogEvent('organization_link_clicked', { organization: item.organization, item_id: item.id, item_type: item.type })}
-                              >
-                                {item.organization}
-                              </a>
-                            ) : (
-                              item.organization
-                            )}
-                          </p>
-                          {item.location && (
-                            <p className="text-sm text-zinc-400">
-                              {item.location}
-                            </p>
-                          )}
-                        </div>
-                        <div className="text-sm text-zinc-400 whitespace-nowrap">
-                          <time dateTime={item.startDate}>{formatDate(item.startDate)}</time>
-                          {' - '}
-                          <time dateTime={item.endDate}>{formatDate(item.endDate)}</time>
-                        </div>
+            <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(19.375rem,0.65fr)] lg:gap-22">
+              <div
+                className="relative before:absolute before:bottom-2.5 before:left-1.25 before:top-2 before:w-px before:bg-foreground/20"
+                aria-label="Professional experience"
+              >
+                {experience.map((item, index) => (
+                  <Reveal key={item.id} delay={index * 55}>
+                    <article className="relative pb-14 pl-8">
+                      <span
+                        className={`absolute left-0 top-2 size-3 rounded-full border-[3px] border-background ${
+                          item.type === "contributor"
+                            ? "bg-accent-lime ring-1 ring-accent-lime/60"
+                            : "bg-accent ring-1 ring-accent"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <div className="text-xs font-semibold text-muted">
+                        <time dateTime={item.startDate}>
+                          {formatExperienceDate(item.startDate)}
+                        </time>
+                        <span aria-hidden="true"> / </span>
+                        {item.endDate ? (
+                          <time dateTime={item.endDate}>
+                            {formatExperienceDate(item.endDate)}
+                          </time>
+                        ) : (
+                          <span>{item.endDateLabel ?? "Present"}</span>
+                        )}
                       </div>
-                        );
-                      })()}
-
-                      <ul className="space-y-2 text-zinc-300">
-                        {item.description.map((desc, idx) => (
-                          <li key={idx} className="flex gap-2 items-start">
-                            <span className="text-zinc-600 leading-[1.5rem]">•</span>
-                            <span className="flex-1">{desc}</span>
+                      <div className="mt-4.5">
+                        <p className="mb-2 text-xs font-semibold text-accent">
+                          {item.type === "contributor"
+                            ? "Contributor role"
+                            : "Employment"}
+                        </p>
+                        <h3 className="text-2xl font-semibold tracking-tight leading-snug sm:text-3xl lg:text-4xl">
+                          {item.title}
+                        </h3>
+                        <strong className="mt-2 block text-sm font-semibold">
+                          {item.organization}
+                        </strong>
+                        {item.location && (
+                          <span className="mt-2 block text-sm text-muted">
+                            {item.location}
+                          </span>
+                        )}
+                      </div>
+                      <ul className="mt-6 grid gap-2.5 text-sm leading-relaxed text-muted">
+                        {item.description.map((description) => (
+                          <li
+                            key={description}
+                            className="relative pl-4 before:absolute before:left-0 before:top-[0.72em] before:size-1 before:rounded-full before:bg-accent"
+                          >
+                            {description}
                           </li>
                         ))}
                       </ul>
-
-                      {item.highlights && (
-                        <div className="mt-3 pt-3 border-t border-zinc-800">
-                          <p className="text-sm font-medium text-zinc-50">
-                            {item.highlights}
-                          </p>
-                        </div>
+                      {item.highlight && (
+                        <p className="mt-6 border-l-[3px] border-accent-lime bg-accent-lime/15 px-5 py-4.5 text-sm font-medium leading-relaxed">
+                          {item.highlight}
+                        </p>
                       )}
-                    </div>
-                  </article>
+                    </article>
+                  </Reveal>
                 ))}
               </div>
+
+              <aside className="grid gap-4.5 self-start lg:sticky lg:top-[110px]">
+                <Reveal>
+                  <div className="rounded-2xl border border-line bg-card p-7">
+                    <span className="block text-xs font-semibold text-muted">
+                      Education
+                    </span>
+                    <h3 className="mt-6 text-2xl font-semibold tracking-tight leading-snug">
+                      {education.degree}
+                    </h3>
+                    <p className="mt-3 text-sm font-semibold text-accent">
+                      {education.institution}
+                    </p>
+                    <small className="mt-2 block text-xs leading-relaxed text-muted">
+                      {education.location} · {education.start} to {education.end}
+                    </small>
+                    <div className="mt-6 flex flex-wrap gap-1.5">
+                      {education.coursework.map((course) => (
+                        <span
+                          key={course}
+                          className="rounded-full border border-line px-2.5 py-2 text-xs"
+                        >
+                          {course}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </Reveal>
+                <Reveal>
+                  <div className="rounded-2xl border border-line bg-surface-certification p-7">
+                    <a
+                      href={certification.verificationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mb-6 grid size-37.5 place-items-center"
+                      aria-label={`Verify ${certification.name}`}
+                    >
+                      <Image
+                        src={certification.badgePath}
+                        alt={`${certification.name} badge`}
+                        width={160}
+                        height={160}
+                        sizes="160px"
+                        className="h-auto w-37.5 object-contain"
+                      />
+                    </a>
+                    <span className="block text-xs font-semibold text-muted">
+                      Certification · {certification.issued}
+                    </span>
+                    <h3 className="mt-6 text-2xl font-semibold tracking-tight leading-snug">
+                      {certification.name}
+                    </h3>
+                    <p className="mt-3 text-sm font-semibold text-accent">
+                      {certification.issuer}
+                    </p>
+                    <a
+                      className={`group mt-3 ${textLinkStrongClass}`}
+                      href={certification.verificationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Verify credential
+                      <ArrowUpRightIcon className={iconLinkClass} />
+                    </a>
+                  </div>
+                </Reveal>
+              </aside>
             </div>
-          </div>
-        </div>
+          </SectionShell>
+        </section>
+
+        <section
+          id="skills"
+          className="scroll-mt-[82px] bg-surface-soft py-22 lg:py-28"
+          aria-labelledby="skills-title"
+        >
+          <SectionShell>
+            <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(18.75rem,0.7fr)] lg:items-end lg:gap-18">
+              <div>
+                <p className={sectionKickerClass}>Technical skills</p>
+                <h2 id="skills-title" className={sectionTitleClass}>
+                  Broad enough to connect the system.{" "}
+                  <span className="text-accent">Focused enough to ship.</span>
+                </h2>
+              </div>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
+                Every technology is visible below. Open a category when you
+                want the context behind the stack.
+              </p>
+            </div>
+
+            <div className="mt-14 grid border-t border-line sm:grid-cols-2">
+              {skillGroups.map((group, index) => (
+                <Reveal key={group.name} delay={index * 45}>
+                  <article
+                    className={`grid min-h-65 grid-cols-10 gap-4 border-b border-line py-7 sm:px-7 ${
+                      index % 2 === 0 ? "sm:border-r" : ""
+                    }`}
+                  >
+                    <div className="pt-1 text-xs font-semibold text-accent">
+                      0{index + 1}
+                    </div>
+                    <div className="col-span-9">
+                      <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
+                        {group.name}
+                      </h3>
+                      <ul
+                        className="mt-6 flex flex-wrap gap-2"
+                        aria-label={`${group.name} technologies`}
+                      >
+                        {group.skills.map((skill) => (
+                          <li
+                            key={skill}
+                            className="rounded-lg border border-foreground/12 bg-white/55 px-3 py-2 text-xs font-medium text-muted"
+                          >
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                      <details className="mt-3 max-w-lg">
+                        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
+                          How I use this
+                        </summary>
+                        <p className="mt-0.5 text-sm leading-relaxed text-muted">
+                          {group.summary}
+                        </p>
+                      </details>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </SectionShell>
+        </section>
+
+        <section
+          id="contact"
+          className="scroll-mt-[82px] bg-card py-18"
+          aria-labelledby="contact-title"
+        >
+          <SectionShell>
+            <Reveal className="grid gap-10 rounded-3xl bg-foreground p-7 text-white sm:p-13 lg:grid-cols-[minmax(0,1.25fr)_minmax(18.75rem,0.75fr)] lg:items-end lg:gap-20 lg:p-16">
+              <div>
+                <p className={`${sectionKickerClass} text-accent-lime`}>
+                  Let&apos;s make the next system simpler
+                </p>
+                <h2
+                  id="contact-title"
+                  className="max-w-3xl text-4xl font-semibold tracking-[-0.06em] leading-none sm:text-5xl lg:text-6xl"
+                >
+                  Have a process, product, or data problem worth solving?
+                </h2>
+              </div>
+              <div>
+                <p className="mb-6 max-w-md text-base leading-relaxed text-zinc-300">
+                  Tell me what is slowing the team down. I&apos;ll help you
+                  identify a practical next step.
+                </p>
+                <ButtonLink variant="lime" href={`mailto:${site.email}`}>
+                  <MailIcon className="size-4.5" />
+                  Start a conversation
+                </ButtonLink>
+                <a
+                  className="group mt-4 flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-white"
+                  href={site.linkedIn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Connect on LinkedIn
+                  <ArrowUpRightIcon className={iconLinkClass} />
+                </a>
+              </div>
+            </Reveal>
+          </SectionShell>
+        </section>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-zinc-600 dark:text-zinc-400">
-          <p>© 2026 Lukas Stinson. All rights reserved.</p>
-        </div>
+      <footer className="border-t border-line bg-background py-11">
+        <SectionShell className="grid gap-9 sm:grid-cols-[1.5fr_1fr_1fr_auto] sm:items-start">
+          <div className="flex items-center gap-4">
+            <BrandMark />
+            <p className="max-w-xs text-sm leading-relaxed text-muted">
+              Software, automation, data systems, and consulting.
+            </p>
+          </div>
+          <nav
+            className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold"
+            aria-label="Footer navigation"
+          >
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+          </nav>
+          <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold">
+            <a href={`mailto:${site.email}`}>Email</a>
+            <a href={site.linkedIn} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href={site.gitHub} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </div>
+          <p className="m-0 text-xs text-muted">© 2026 Lukas Stinson</p>
+        </SectionShell>
       </footer>
-    </div>
+    </>
   );
 }

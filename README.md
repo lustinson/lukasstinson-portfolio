@@ -1,6 +1,6 @@
 # Lukas Stinson Portfolio
 
-Personal portfolio for Lukas Stinson, covering work experience, projects, education, certifications, and contact links.
+Personal software consultancy portfolio for Lukas Stinson, covering custom software, integrations, automation, data systems, practical AI, selected work, experience, and qualifications.
 
 Live site: [lukasstinson.com](https://lukasstinson.com)
 
@@ -37,12 +37,26 @@ npm run lint   # Run ESLint
 - Tailwind CSS 4
 - Vercel Analytics
 
+## Styling
+
+- Tailwind CSS 4 utilities are the primary styling layer.
+- `app/globals.css` contains theme tokens, document-level base behavior, reveal
+  state, and reduced-motion handling. Component layout does not belong there.
+- Shared presentation primitives and classes live in `components/ui.tsx`.
+- Use Space Grotesk through Tailwind's `font-sans` token and the standard
+  Tailwind monospace stack through `font-mono`. `text-xs` (12px) is the minimum
+  supported visible text size.
+- Prefer standard Tailwind spacing and breakpoint values. Reserve arbitrary
+  values for intrinsic dimensions and composition-specific proportions.
+
 ## SEO
 
 Production SEO defaults and the shared identity configuration live in `lib/site.ts`.
 The homepage owns its canonical URL, page-specific metadata, social card metadata,
-and JSON-LD in `app/page.tsx`. Update `app/sitemap.ts` when adding an indexable
-route, and keep `app/robots.ts` pointed at the production sitemap without blocking
+and JSON-LD in `app/page.tsx`. Static case studies are generated from shared
+project and case-study content and have route-specific metadata in
+`app/work/[slug]/page.tsx`. Update `app/sitemap.ts` when adding an indexable route,
+and keep `app/robots.ts` pointed at the production sitemap without blocking
 required Next.js assets.
 
 ## Contact
