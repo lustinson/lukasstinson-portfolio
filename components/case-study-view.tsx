@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { ProjectPreview } from "@/components/project-preview";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
@@ -33,13 +32,13 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           aria-labelledby="case-study-title"
         >
           <SectionShell>
-            <Link
+            <SmoothScrollLink
               className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted hover:text-foreground"
               href="/#work"
             >
               <ArrowRightIcon className="size-4 rotate-180" />
               All selected work
-            </Link>
+            </SmoothScrollLink>
             <div className="mt-10 grid gap-8.5 lg:grid-cols-[minmax(0,1.1fr)_minmax(20.625rem,0.9fr)] lg:items-end lg:gap-20">
               <div>
                 <p className={sectionKickerClass}>{project.categoryLabel}</p>

@@ -11,6 +11,7 @@ import {
 import { ProjectShowcase } from "@/components/project-showcase";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
+import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import {
   BrandMark,
   ButtonLink,
@@ -134,7 +135,7 @@ export default function PortfolioHome() {
 
         <section
           id="work"
-          className="scroll-mt-[82px] bg-surface-soft py-22 lg:py-28"
+          className="bg-surface-soft py-22 lg:py-28"
           aria-labelledby="work-title"
         >
           <SectionShell>
@@ -158,7 +159,7 @@ export default function PortfolioHome() {
 
         <section
           id="services"
-          className="scroll-mt-[82px] bg-card py-22 lg:py-28"
+          className="bg-card py-22 lg:py-28"
           aria-labelledby="services-title"
         >
           <SectionShell>
@@ -218,7 +219,7 @@ export default function PortfolioHome() {
 
         <section
           id="about"
-          className="scroll-mt-[82px] bg-foreground py-22 text-white lg:py-28"
+          className="bg-foreground py-22 text-white lg:py-28"
           aria-labelledby="about-title"
         >
           <SectionShell>
@@ -293,7 +294,7 @@ export default function PortfolioHome() {
 
         <section
           id="experience"
-          className="scroll-mt-[82px] bg-background py-22 lg:py-28"
+          className="bg-background py-22 lg:py-28"
           aria-labelledby="experience-title"
         >
           <SectionShell>
@@ -453,7 +454,7 @@ export default function PortfolioHome() {
 
         <section
           id="skills"
-          className="scroll-mt-[82px] bg-surface-soft py-22 lg:py-28"
+          className="bg-surface-soft py-22 lg:py-28"
           aria-labelledby="skills-title"
         >
           <SectionShell>
@@ -517,7 +518,7 @@ export default function PortfolioHome() {
 
         <section
           id="contact"
-          className="scroll-mt-[82px] bg-card py-18"
+          className="bg-card py-18"
           aria-labelledby="contact-title"
         >
           <SectionShell>
@@ -569,10 +570,12 @@ export default function PortfolioHome() {
             className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold"
             aria-label="Footer navigation"
           >
-            <a href="#work">Work</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
+            <SmoothScrollLink href="#work">Work</SmoothScrollLink>
+            <SmoothScrollLink href="#services">Services</SmoothScrollLink>
+            <SmoothScrollLink href="#about">About</SmoothScrollLink>
+            <SmoothScrollLink href="#experience">
+              Experience
+            </SmoothScrollLink>
           </nav>
           <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold">
             <a href={`mailto:${site.email}`}>Email</a>

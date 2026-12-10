@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { ComponentProps, MouseEvent } from "react";
 
 const scrollDuration = 800;
+const scrollReadyTimeout = 3_000;
 
 type SmoothScrollLinkProps = ComponentProps<typeof Link>;
 
@@ -25,28 +26,60 @@ export function SmoothScrollLink({
       event.ctrlKey ||
       event.shiftKey ||
       event.altKey ||
+      (event.currentTarget.target &&
+        event.currentTarget.target.toLowerCase() !== "_self") ||
+      event.currentTarget.hasAttribute("download") ||
       typeof href !== "string"
     ) {
       return;
     }
 
+    const destination = new URL(href, window.location.href);
+    if (
+      destination.origin !== window.location.origin ||
+      !["http:", "https:"].includes(destination.protocol)
+    ) {
+      return;
+    }
+
     event.preventDefault();
-    const targetPath = new URL(href, window.location.origin).pathname;
+    const targetPath = `${destination.pathname}${destination.search}`;
+    const targetHash = destination.hash;
     const startX = window.scrollX;
     const startY = window.scrollY;
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    router.push(href, { scroll: false });
+    if (destination.href !== window.location.href) {
+      router.push(href, { scroll: false });
+    }
 
-    const scrollWhenReady = (attempt = 0) => {
-      if (attempt > 300) {
+    const startedWaitingAt = performance.now();
+    const scrollWhenReady = () => {
+      if (performance.now() - startedWaitingAt > scrollReadyTimeout) {
         return;
       }
 
-      if (window.location.pathname !== targetPath) {
-        window.setTimeout(() => scrollWhenReady(attempt + 1), 10);
+      const currentPath = `${window.location.pathname}${window.location.search}`;
+      let targetId = targetHash.slice(1);
+      try {
+        targetId = decodeURIComponent(targetId);
+      } catch {
+        // Keep the literal fragment when it is not valid percent encoding.
+      }
+      const hashTarget = targetId ? document.getElementById(targetId) : null;
+
+      if (currentPath !== targetPath || (targetHash && !hashTarget)) {
+        window.setTimeout(scrollWhenReady, 10);
+        return;
+      }
+
+      if (hashTarget) {
+        hashTarget.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
         return;
       }
 

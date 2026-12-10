@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 
 export const textLinkClass =
   "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-foreground focus-visible:text-foreground";
@@ -50,7 +51,7 @@ export function BrandMark({ className = "" }: BrandMarkProps) {
   );
 }
 
-type ButtonLinkProps = ComponentPropsWithoutRef<"a"> & {
+type ButtonLinkProps = ComponentPropsWithoutRef<typeof SmoothScrollLink> & {
   variant?: "primary" | "secondary" | "lime";
   size?: "default" | "small";
 };
@@ -77,11 +78,11 @@ export function ButtonLink({
       : "min-h-13 rounded-xl px-6 text-sm sm:text-base";
 
   return (
-    <a
+    <SmoothScrollLink
       className={`group inline-flex items-center justify-center gap-3.5 border font-semibold transition duration-200 hover:-translate-y-0.5 ${variantClass} ${sizeClass} ${className}`.trim()}
       {...props}
     >
       {children}
-    </a>
+    </SmoothScrollLink>
   );
 }

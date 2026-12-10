@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import { capturePostHogEvent } from "@/lib/posthog-client";
 import { site } from "@/lib/site";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/icons";
@@ -42,7 +42,7 @@ export function SiteHeader() {
       );
 
       const current = sections
-        .filter((section) => section.getBoundingClientRect().top <= 180)
+        .filter((section) => section.getBoundingClientRect().top <= 120)
         .at(-1);
 
       setActiveSection(current?.id ?? "");
@@ -118,21 +118,21 @@ export function SiteHeader() {
         aria-hidden="true"
       />
       <SectionShell className="flex h-full items-center justify-between gap-6">
-        <Link
+        <SmoothScrollLink
           href="/#top"
           className="inline-flex min-h-11 items-center gap-3 text-base font-semibold tracking-tight"
           aria-label="Lukas Stinson, home"
         >
           <BrandMark />
           <span className="text-base min-[1100px]:text-lg">Lukas Stinson</span>
-        </Link>
+        </SmoothScrollLink>
 
         <nav
           className="hidden items-center gap-8 text-sm font-semibold min-[860px]:inline-flex"
           aria-label="Primary navigation"
         >
           {navigation.map((item) => (
-            <Link
+            <SmoothScrollLink
               key={item.href}
               href={item.href}
               className="relative grid min-h-11 place-items-center after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 hover:after:origin-left hover:after:scale-x-100 aria-[current=location]:after:origin-left aria-[current=location]:after:scale-x-100"
@@ -143,7 +143,7 @@ export function SiteHeader() {
               }
             >
               {item.label}
-            </Link>
+            </SmoothScrollLink>
           ))}
         </nav>
 
@@ -193,7 +193,7 @@ export function SiteHeader() {
       >
         <SectionShell className="grid py-8">
           {navigation.map((item, index) => (
-            <Link
+            <SmoothScrollLink
               key={item.href}
               href={item.href}
               className="flex min-h-[74px] items-center gap-5 border-b border-white/15 text-3xl font-semibold tracking-tight"
@@ -204,7 +204,7 @@ export function SiteHeader() {
                 0{index + 1}
               </span>
               {item.label}
-            </Link>
+            </SmoothScrollLink>
           ))}
           <ButtonLink
             className="mt-7 w-full"
