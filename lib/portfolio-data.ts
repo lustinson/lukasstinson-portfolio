@@ -14,31 +14,31 @@ export interface ExperienceItem {
 export const services = [
   {
     id: "automation",
-    title: "Workflow Automation & Connections",
+    title: "Business automation",
     description:
       "Connect the tools you already use so information moves on its own and your team has fewer repetitive tasks to chase.",
     detail:
       "I map the workflow first, then build the right integration or automation around how your team actually operates.",
   },
   {
-    id: "applications",
-    title: "Custom Business Software",
-    description:
-      "Replace spreadsheet workarounds and disconnected software with one dependable tool shaped around how your business runs.",
-    detail:
-      "From internal portals to customer-facing products, I turn the real operational need into a useful, maintainable system.",
-  },
-  {
     id: "data",
-    title: "Data & Reporting You Can Trust",
+    title: "Data and analytics",
     description:
       "Bring scattered information together so reporting is easier to trust and no one has to rebuild the same numbers by hand.",
     detail:
       "I organize data sources, automate the flow, and leave your team with reporting they can understand and maintain.",
   },
   {
+    id: "applications",
+    title: "Custom software",
+    description:
+      "Replace spreadsheet workarounds and disconnected software with one dependable tool shaped around how your business runs.",
+    detail:
+      "From internal portals to customer-facing products, I turn the real operational need into a useful, maintainable system.",
+  },
+  {
     id: "ai",
-    title: "Practical AI, Where It Helps",
+    title: "Practical AI",
     description:
       "Use AI for a specific, worthwhile task that reduces effort without adding another complicated tool to manage.",
     detail:

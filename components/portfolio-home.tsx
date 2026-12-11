@@ -8,6 +8,8 @@ import {
   MailIcon,
   SparkIcon,
 } from "@/components/icons";
+import { ContactForm } from "@/components/contact-form";
+import { ContactServiceLink } from "@/components/contact-service-link";
 import { ProjectShowcase } from "@/components/project-showcase";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
@@ -31,14 +33,17 @@ import {
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
-const capabilities = [
-  { label: "Business automation", icon: BoltIcon },
-  { label: "Data and analytics", icon: DatabaseIcon },
-  { label: "Custom software", icon: CodeIcon },
-  { label: "Practical AI", icon: SparkIcon },
-];
+const serviceIcons = {
+  automation: BoltIcon,
+  applications: CodeIcon,
+  data: DatabaseIcon,
+  ai: SparkIcon,
+} as const;
 
-const serviceIcons = [BoltIcon, CodeIcon, DatabaseIcon, SparkIcon];
+const capabilities = services.map(({ id, title }) => ({
+  label: title,
+  icon: serviceIcons[id],
+}));
 
 const formatExperienceDate = (date: string) =>
   new Date(`${date}-01T12:00:00`).toLocaleDateString("en-CA", {
@@ -48,6 +53,29 @@ const formatExperienceDate = (date: string) =>
 
 const sectionTitleClass =
   "max-w-4xl text-4xl font-semibold tracking-[-0.05em] leading-none sm:text-5xl lg:text-6xl";
+
+function ContactFallbacks({ className = "" }: { className?: string }) {
+  return (
+    <div className={className}>
+      <a
+        className="flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-zinc-300 transition-colors hover:text-white"
+        href={`mailto:${site.email}`}
+      >
+        <MailIcon className="size-4.5" />
+        Prefer email? {site.email}
+      </a>
+      <a
+        className="group mt-1 flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-white"
+        href={site.linkedIn}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Connect on LinkedIn
+        <ArrowUpRightIcon className={iconLinkClass} />
+      </a>
+    </div>
+  );
+}
 
 export default function PortfolioHome() {
   return (
@@ -108,7 +136,7 @@ export default function PortfolioHome() {
               <ButtonLink
                 className="min-w-0 !px-2 !text-xs sm:w-auto sm:!px-6 sm:!text-base"
                 variant="secondary"
-                href={`mailto:${site.email}`}
+                href="#contact"
               >
                 Get in touch
               </ButtonLink>
@@ -181,7 +209,7 @@ export default function PortfolioHome() {
 
             <div className="mt-13 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((service, index) => {
-                const Icon = serviceIcons[index];
+                const Icon = serviceIcons[service.id];
                 return (
                   <Reveal key={service.id} delay={index * 0.07}>
                     <article className="flex min-h-96 h-full flex-col rounded-2xl border border-line bg-background p-7 transition duration-200 hover:-translate-y-1 hover:border-accent/45 lg:p-6">
@@ -202,13 +230,13 @@ export default function PortfolioHome() {
                           {service.detail}
                         </p>
                       </details>
-                      <a
+                      <ContactServiceLink
                         className={`group mt-auto pt-6 ${textLinkStrongClass}`}
-                        href={`mailto:${site.email}?subject=${encodeURIComponent(service.title)}`}
+                        topic={service.id}
                       >
                         Discuss this service
                         <ArrowUpRightIcon className={iconLinkClass} />
-                      </a>
+                      </ContactServiceLink>
                     </article>
                   </Reveal>
                 );
@@ -232,14 +260,12 @@ export default function PortfolioHome() {
                   id="about-title"
                   className="max-w-5xl text-5xl font-semibold tracking-[-0.06em] leading-none sm:text-6xl lg:text-7xl"
                 >
-                  I don&apos;t sell technology. I sell fewer things for business
-                  owners to worry about.
+                  I don&apos;t sell technology.
                 </h2>
               </div>
               <div className="max-w-3xl self-start text-lg leading-relaxed tracking-tight text-zinc-300 sm:text-xl">
                 <p>
-                  I&apos;m a software developer who starts with the operational
-                  problem, not the programming language.
+                  I sell fewer things for business owners to worry about.
                 </p>
                 <p className="mt-6">
                   My work spans customer-facing products, internal tools,
@@ -507,36 +533,26 @@ export default function PortfolioHome() {
           aria-labelledby="contact-title"
         >
           <SectionShell>
-            <Reveal className="grid gap-10 rounded-3xl bg-foreground p-7 text-white sm:p-13 lg:grid-cols-[minmax(0,1.25fr)_minmax(18.75rem,0.75fr)] lg:items-end lg:gap-20 lg:p-16">
+            <Reveal className="grid gap-10 rounded-3xl bg-foreground p-7 text-white sm:p-13 lg:grid-cols-[minmax(0,0.85fr)_minmax(24rem,1.15fr)] lg:items-start lg:gap-20 lg:p-16">
               <div>
                 <p className={`${sectionKickerClass} text-accent-lime`}>
-                  Let&apos;s make the next system simpler
+                  Get in touch
                 </p>
                 <h2
                   id="contact-title"
                   className="max-w-3xl text-4xl font-semibold tracking-[-0.06em] leading-none sm:text-5xl lg:text-6xl"
                 >
-                  What could your business worry about less?
+                  Let&apos;s talk.
                 </h2>
+                <ContactFallbacks className="mt-8 hidden lg:block" />
               </div>
               <div>
                 <p className="mb-6 max-w-md text-base leading-relaxed text-zinc-300">
-                  Tell me what is taking too much time or falling between
-                  systems. I&apos;ll help you identify a practical next step.
+                  Have a question, an idea, or something you&apos;d like help with? 
+                  Send me a message below or reach out by email. I&apos;d love to hear from you.
                 </p>
-                <ButtonLink variant="lime" href={`mailto:${site.email}`}>
-                  <MailIcon className="size-4.5" />
-                  Start a conversation
-                </ButtonLink>
-                <a
-                  className="group mt-4 flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-white"
-                  href={site.linkedIn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Connect on LinkedIn
-                  <ArrowUpRightIcon className={iconLinkClass} />
-                </a>
+                <ContactForm />
+                <ContactFallbacks className="mt-4 lg:hidden" />
               </div>
             </Reveal>
           </SectionShell>

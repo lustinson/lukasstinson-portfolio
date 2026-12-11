@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import { capturePostHogEvent } from "@/lib/posthog-client";
-import { site } from "@/lib/site";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/icons";
 import {
   BrandMark,
@@ -150,10 +149,10 @@ export function SiteHeader() {
         <div className="hidden min-[860px]:block">
           <ButtonLink
             size="small"
-            href={`mailto:${site.email}`}
+            href="/#contact"
             onClick={() =>
               capturePostHogEvent("contact_link_clicked", {
-                link_type: "email",
+                link_type: "form",
                 source: "header",
               })
             }
@@ -208,11 +207,11 @@ export function SiteHeader() {
           ))}
           <ButtonLink
             className="mt-7 w-full"
-            href={`mailto:${site.email}`}
+            href="/#contact"
             onClick={() => {
               closeMenu();
               capturePostHogEvent("contact_link_clicked", {
-                link_type: "email",
+                link_type: "form",
                 source: "mobile_navigation",
               });
             }}

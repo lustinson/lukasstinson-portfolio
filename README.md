@@ -20,13 +20,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+Copy `.env.example` to `.env.local` before testing the contact form and provide
+the server-side Resend configuration described under [Contact](#contact).
+
 ## Scripts
 
 ```bash
-npm run dev    # Start the development server
-npm run build  # Create a production build
-npm start      # Run the production build
-npm run lint   # Run ESLint
+npm run dev           # Start the development server
+npm run build         # Create a production build
+npm start             # Run the production build
+npm run lint          # Run ESLint
+npm run test:contact  # Run contact route and protection tests
 ```
 
 ## Stack
@@ -64,3 +68,23 @@ required Next.js assets.
 - [Email](mailto:stinser01@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/lukasstinson422/)
 - [GitHub](https://github.com/lustinson)
+
+The website contact form posts to a Next.js Route Handler and delivers inquiries
+through Resend. Complete these steps before testing delivery:
+
+1. Add and verify `lukasstinson.com` in Resend using the DNS records provided by
+   Resend.
+2. Create a Resend API key with sending permission.
+3. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`.
+4. Confirm `CONTACT_FROM_EMAIL=contact@lukasstinson.com` and
+   `CONTACT_TO_EMAIL=stinser01@gmail.com`.
+5. Add the same three variables to the Vercel Preview and Production
+   environments.
+
+All three variables are server-only. Never give them a `NEXT_PUBLIC_` prefix or
+commit a real API key.
+
+The route applies an 8 KB streamed body limit, field validation, a honeypot, and
+four requests per trusted client IP per 60 seconds. The limiter is intentionally
+in memory and is best-effort on Vercel because serverless instances do not share
+memory. Add shared storage and/or CAPTCHA protection if abuse becomes material.
