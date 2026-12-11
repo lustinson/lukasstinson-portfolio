@@ -572,6 +572,17 @@ export default function PortfolioHome() {
             </a>
           </div>
           <p className="m-0 text-xs text-muted">© 2026 Lukas Stinson</p>
+          <p className="m-0 border-t border-line pt-5 text-xs leading-relaxed text-muted sm:col-span-4">
+            This site uses Vercel Analytics and PostHog to measure visits and
+            interactions. It does not record sessions or create advertising
+            profiles.{" "}
+            <a
+              className="font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+              href={`mailto:${site.email}?subject=Privacy%20question`}
+            >
+              Contact me with privacy questions.
+            </a>
+          </p>
         </SectionShell>
       </footer>
     </>
