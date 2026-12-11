@@ -164,3 +164,5 @@ Run the narrowest checks that cover the change, then expand when necessary.
 - Verify mobile image sizing, LCP behavior, layout stability, and horizontal overflow.
 - If generated Next.js types are stale after a route change, clear the build cache and restart Next.js before trusting type errors.
 - Update directly related documentation when configuration or integrations change.
+- Treat top-of-file comments that link to documentation as maintenance requirements. Before changing the corresponding feature, read the linked documentation; update it in the same change whenever behavior, configuration, events, or integration details change.
+- When a feature has maintained documentation, add a concise top-of-file documentation link to each primary implementation entry point so future changes are routed back to that documentation.
