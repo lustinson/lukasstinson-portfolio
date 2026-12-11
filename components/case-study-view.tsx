@@ -1,4 +1,7 @@
+// Analytics: If any functionality in this file changes, update docs/analytics.md.
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { CaseStudyProgressTracker } from "@/components/case-study-progress-tracker";
 import { ProjectPreview } from "@/components/project-preview";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import { SiteHeader } from "@/components/site-header";
@@ -26,7 +29,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
   return (
     <>
       <SiteHeader />
-      <main>
+      <CaseStudyProgressTracker project={project.slug}>
         <section
           className="border-b border-line bg-background py-10 sm:py-12 lg:py-16"
           aria-labelledby="case-study-title"
@@ -245,7 +248,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             </SmoothScrollLink>
           </SectionShell>
         </section>
-      </main>
+      </CaseStudyProgressTracker>
     </>
   );
 }

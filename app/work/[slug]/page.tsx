@@ -1,3 +1,4 @@
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/case-study-view";

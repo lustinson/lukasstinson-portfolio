@@ -1,3 +1,4 @@
+// Analytics: If any functionality in this file changes, update docs/analytics.md.
 import type { NextConfig } from "next";
 
 // Proxy to the region in NEXT_PUBLIC_POSTHOG_HOST: us.i.posthog.com or eu.i.posthog.com

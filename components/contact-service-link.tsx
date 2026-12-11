@@ -1,3 +1,4 @@
+// Analytics: If any functionality in this file changes, update docs/analytics.md.
 "use client";
 
 import type { ComponentProps } from "react";

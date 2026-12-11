@@ -1,3 +1,5 @@
+// Analytics: Update docs/analytics.md if this file's tracking behavior changes.
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 import Image from "next/image";
 import {
   ArrowRightIcon,
@@ -10,6 +12,7 @@ import {
 } from "@/components/icons";
 import { ContactForm } from "@/components/contact-form";
 import { ContactServiceLink } from "@/components/contact-service-link";
+import { CredentialVerificationLink } from "@/components/credential-verification-link";
 import { ProjectShowcase } from "@/components/project-showcase";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
@@ -104,8 +107,9 @@ export default function PortfolioHome() {
             </h1>
             <div className="mt-7 flex items-center gap-4 lg:block">
               <p className="min-w-0 flex-1 text-lg leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
-                I don&apos;t sell technology. I build and maintain the reliable
-                systems that take technical busywork off your plate.
+                I&apos;m Lukas Stinson, a software developer and technology
+                consultant. I build reliable systems that take technical
+                busywork off your plate.
               </p>
               <figure className="group relative m-0 w-36 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:mt-0 lg:w-72 lg:pb-10">
                 <div
@@ -114,10 +118,10 @@ export default function PortfolioHome() {
                 />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-foreground/10 bg-[#c9d7e8] lg:rounded-3xl">
                   <Image
-                    src="/intro-headshot.jpeg"
-                    alt="Lukas Stinson in the mountains in British Columbia"
-                    width={1536}
-                    height={2048}
+                    src={site.portrait.path}
+                    alt={site.portrait.alt}
+                    width={site.portrait.width}
+                    height={site.portrait.height}
                     sizes="(max-width: 639px) 144px, (max-width: 1023px) 192px, 288px"
                     className="h-full w-full scale-[1.20] object-cover object-[50%_48%] transition-transform duration-700 ease-out group-hover:scale-[1.105]"
                     preload
@@ -437,16 +441,12 @@ export default function PortfolioHome() {
                 </Reveal>
                 <Reveal>
                   <div className="rounded-2xl border border-line bg-surface-certification p-7">
-                    <div className="mx-auto mb-6 grid size-37.5 place-items-center">
-                      <Image
-                        src={certification.badgePath}
-                        alt={`${certification.name} badge`}
-                        width={160}
-                        height={160}
-                        sizes="160px"
-                        className="h-auto w-37.5 object-contain"
-                      />
-                    </div>
+                    <CredentialVerificationLink
+                      badgePath={certification.badgePath}
+                      credential={certification.id}
+                      name={certification.name}
+                      verificationUrl={certification.verificationUrl}
+                    />
                     <span className="block text-xs font-semibold text-muted">
                       Certification · {certification.issued}
                     </span>

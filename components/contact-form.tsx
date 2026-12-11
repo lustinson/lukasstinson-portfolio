@@ -1,3 +1,4 @@
+// Analytics: If any functionality in this file changes, update docs/analytics.md.
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -76,14 +77,28 @@ function FieldError({
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
+  const hasStartedRef = useRef(false);
   const [topic, setTopic] = useState<ContactTopic>("general");
   const [status, setStatus] = useState<FormStatus>({ kind: "idle" });
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
 
+  const trackFormStarted = () => {
+    if (hasStartedRef.current) return;
+
+    hasStartedRef.current = true;
+    capturePostHogEvent("contact_form_started");
+  };
+
   useEffect(() => {
     const selectTopic = (event: Event) => {
       const selectedTopic = (event as CustomEvent<unknown>).detail;
-      if (isContactTopic(selectedTopic)) setTopic(selectedTopic);
+      if (!isContactTopic(selectedTopic)) return;
+
+      setTopic(selectedTopic);
+      capturePostHogEvent("contact_form_topic_selected", {
+        topic: selectedTopic,
+        source: "service_link",
+      });
     };
 
     window.addEventListener(contactTopicSelectionEvent, selectTopic);
@@ -219,6 +234,8 @@ export function ContactForm() {
     <form
       ref={formRef}
       className="ph-no-capture relative grid gap-5"
+      onFocusCapture={trackFormStarted}
+      onPointerDownCapture={trackFormStarted}
       onSubmit={handleSubmit}
       aria-busy={isSubmitting}
       noValidate
@@ -307,7 +324,15 @@ export function ContactForm() {
           value={topic}
           options={contactTopics}
           onValueChange={(value) => {
-            if (isContactTopic(value)) setTopic(value);
+            if (!isContactTopic(value)) return;
+
+            if (value !== topic) {
+              capturePostHogEvent("contact_form_topic_selected", {
+                topic: value,
+                source: "form",
+              });
+            }
+            setTopic(value);
           }}
           invalid={Boolean(fieldErrors.topic)}
           ariaDescribedBy={fieldErrors.topic ? "contact-topic-error" : undefined}

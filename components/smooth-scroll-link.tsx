@@ -1,8 +1,13 @@
+// Analytics: Update docs/analytics.md if this file's tracking behavior changes.
 "use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ComponentProps, MouseEvent } from "react";
+import {
+  routeScrollCompleteEvent,
+  routeScrollPendingAttribute,
+} from "@/lib/route-scroll";
 
 const scrollDuration = 800;
 const scrollReadyTimeout = 3_000;
@@ -50,14 +55,28 @@ export function SmoothScrollLink({
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const isRouteChange = destination.href !== window.location.href;
+    const tracksRouteScroll = isRouteChange && !targetHash;
 
-    if (destination.href !== window.location.href) {
+    if (tracksRouteScroll) {
+      document.documentElement.setAttribute(routeScrollPendingAttribute, "");
+    }
+
+    if (isRouteChange) {
       router.push(href, { scroll: false });
     }
+
+    const finishRouteScroll = () => {
+      if (!tracksRouteScroll) return;
+
+      document.documentElement.removeAttribute(routeScrollPendingAttribute);
+      window.dispatchEvent(new Event(routeScrollCompleteEvent));
+    };
 
     const startedWaitingAt = performance.now();
     const scrollWhenReady = () => {
       if (performance.now() - startedWaitingAt > scrollReadyTimeout) {
+        finishRouteScroll();
         return;
       }
 
@@ -85,6 +104,7 @@ export function SmoothScrollLink({
 
       if (reduceMotion || (startX === 0 && startY === 0)) {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        finishRouteScroll();
         return;
       }
 
@@ -109,6 +129,7 @@ export function SmoothScrollLink({
         }
 
         root.style.scrollBehavior = previousScrollBehavior;
+        finishRouteScroll();
       };
 
       animate(performance.now());

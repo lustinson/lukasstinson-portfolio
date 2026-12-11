@@ -81,8 +81,10 @@ export const experience: ExperienceItem[] = [
     endDate: "2026-06",
     type: "contributor",
     description: [
-      "Contributed as part of a three-person early-stage team, working across the stack to bring the product to market.",
-      "Owned and shipped production features across a React and TypeScript frontend and Go backend.",
+      "Met the co-founders at a networking event, connected over coffee, and joined the team to support its fast-paced product development.",
+      "Worked alongside the co-founders with mentoring from the CTO, gaining practical full-stack experience in a startup environment.",
+      "Designed and built a custom weekly calendar and events experience across a React and TypeScript frontend and Go backend, which users appreciated.",
+      "Assisted with the AI estimate builder, integrated speech-to-text, and optimized the marketing website for SEO.",
     ],
   },
   {

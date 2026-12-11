@@ -1,3 +1,4 @@
+// Analytics: Update docs/analytics.md if this file's tracking behavior changes.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -320,6 +321,13 @@ test("marks the contact form for exclusion from PostHog capture", async () => {
     "utf8",
   );
   assert.match(source, /className="ph-no-capture /);
+  assert.match(source, /capturePostHogEvent\("contact_form_started"\)/);
+  assert.match(
+    source,
+    /capturePostHogEvent\("contact_form_topic_selected"/,
+  );
+  assert.match(source, /source: "service_link"/);
+  assert.match(source, /source: "form"/);
   assert.doesNotMatch(source, /name: payload\./);
   assert.doesNotMatch(source, /email: payload\./);
   assert.doesNotMatch(source, /topic: payload\./);

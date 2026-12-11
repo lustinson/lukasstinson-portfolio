@@ -1,3 +1,4 @@
+// Analytics: Update docs/analytics.md if this file's tracking behavior changes.
 "use client";
 
 import { useEffect, useRef, useState } from "react";

@@ -1,3 +1,4 @@
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 export type ProjectCategory = "commerce" | "product" | "data";
 
 export interface ProjectHighlight {
@@ -152,23 +153,23 @@ export const projects: Project[] = [
     categoryLabel: "Small-business operations",
     role: "Part-time Full Stack Developer",
     dateLabel: "Dec 2025 to Jun 2026",
-    headline: "Bringing business operations together.",
+    headline: "Adding features and integrations to contractor software.",
     summary:
-      "A practical platform that helps small businesses manage projects, automate everyday workflows and use AI where it genuinely saves time.",
+      "After approaching Dave's co-founders at a networking event, we grabbed coffee, connected quickly, and I started helping with their product while learning the codebase and team environment.",
     contributionSummary:
-      "I helped bring a contractor-focused product to market, connecting estimates, jobs, invoices and follow-up in one experience.",
+      "I supported fast-paced full-stack development with the CTO while building startup experience and helping the team keep momentum as they brought the product to market.",
     highlights: [
       {
-        title: "One workflow",
-        description: "Keep estimates, jobs, invoices and follow-up connected.",
+        title: "Custom weekly calendar",
+        description: "Created a purpose-built events view appreciated by users.",
       },
       {
-        title: "Less repetitive work",
-        description: "Turn common operational steps into repeatable workflows.",
+        title: "AI-assisted estimating",
+        description: "Supported the estimate builder with practical AI workflows.",
       },
       {
-        title: "Useful AI",
-        description: "Apply AI inside the task instead of adding another tool.",
+        title: "Connected experience",
+        description: "Added integrations and optimized the marketing site's SEO.",
       },
     ],
     technologies: [
@@ -184,62 +185,64 @@ export const projects: Project[] = [
     previewTone: "lime",
     caseStudy: {
       description:
-        "How Lukas Stinson helped Dave simplify contractor operations by connecting project workflows, business automation and practical AI.",
+        "How Lukas Stinson supported Dave's fast-paced product development, gained full-stack startup experience, and shipped substantial features and integrations.",
       lead:
-        "A practical business platform that brings estimates, jobs, invoices and follow-up together, with automation and AI used where they make the day-to-day work easier.",
+        "After approaching Dave's co-founders at a networking event, I grabbed coffee with them, hit it off, and began helping with the product while getting up to speed in their environment. The role became a valuable opportunity to gain full-stack development experience in a startup.",
       background:
-        "Dave positions itself as software for contractors that need a simpler way to build estimates, manage jobs, send invoices, and follow up on work.",
+        "Dave is software for contractors that need a simpler way to build estimates, manage jobs, send invoices, organize events, and follow up on work.",
       problem:
-        "A small product team needed to move quickly from an early-stage idea toward a dependable production application, adding capabilities across the customer interface and backend without creating disconnected product layers.",
+        "The CTO and co-founders were focused on bringing the product to market and needed an extra set of hands to maintain development momentum across an expanding application.",
       objectives: [
-        "Ship production features that supported the product's route to market.",
-        "Connect a responsive Next.js and TypeScript experience to a Go backend.",
-        "Use structured application data in PostgreSQL.",
-        "Support AI-assisted business workflows where they made the user task clearer or faster.",
+        "Support the CTO with fast-paced product development while the team focused on bringing Dave to market.",
+        "Get familiar with the existing codebase and development environment quickly.",
+        "Contribute useful product features and integrations where the team needed extra capacity.",
+        "Gain practical full-stack development experience in a startup environment.",
       ],
       contributions: [
-        "Worked as part of a three-person early-stage team from December 2025 to June 2026.",
-        "Owned and shipped production features across the React and TypeScript frontend and Go backend.",
-        "Contributed to SEO and discoverability work around the public web experience.",
+        "Joined the established product team and worked alongside the co-founders, with mentoring from the CTO.",
+        "Designed and built a completely custom weekly calendar and events experience across the React and TypeScript frontend and Go backend, which users appreciated.",
+        "Assisted with the AI estimate builder and its integration into the contractor workflow.",
+        "Implemented a speech-to-text integration for the product.",
+        "Worked extensively on the marketing website and optimized its SEO.",
       ],
       architecture: [
         {
           label: "Frontend",
           title: "Next.js and TypeScript",
           description:
-            "The customer-facing application and public experience use a modern React-based stack with typed application code.",
+            "Product and public-facing work used a typed React foundation, including the custom weekly calendar and events interface.",
         },
         {
           label: "Application services",
           title: "Go backend",
           description:
-            "Backend services support product workflows and expose the capabilities needed by the frontend.",
+            "Backend services supported new product workflows and the integrations required by the expanding feature set.",
         },
         {
-          label: "Data layer",
-          title: "PostgreSQL",
+          label: "Product integrations",
+          title: "AI and speech-to-text",
           description:
-            "Relational persistence supports the structured records behind contractor work and product operations.",
+            "External capabilities were connected to specific product tasks, including estimate building and voice input.",
         },
         {
-          label: "AI integration",
-          title: "AWS Bedrock",
+          label: "Marketing",
+          title: "SEO and discoverability",
           description:
-            "AI capabilities are integrated around clear business workflows rather than presented as a disconnected demonstration.",
+            "The public marketing website received substantial SEO work focused on stronger search visibility.",
         },
       ],
       features: [
-        "Contractor estimate, invoice, job, and follow-up product workflows.",
-        "A typed React and Next.js user experience.",
-        "Backend services implemented in Go.",
-        "PostgreSQL-backed application data.",
-        "AI-assisted product capabilities where supported by the product architecture.",
+        "A custom weekly calendar and events system built for contractor work and appreciated by users.",
+        "AI assistance built into the estimate workflow.",
+        "Speech-to-text integrated into the product experience.",
+        "Typed React and Next.js interfaces connected to Go services.",
+        "Marketing website SEO improvements.",
       ],
       decisions: [
-        "Use a shared TypeScript frontend stack for maintainability across product and marketing surfaces.",
-        "Keep backend responsibilities in Go rather than overloading client-side code.",
-        "Use relational data where structured records and relationships matter.",
-        "Frame AI around a contractor workflow instead of adding technology for its own sake.",
+        "Extend the existing application stack instead of rebuilding the product around new features.",
+        "Build the weekly calendar around contractor workflows rather than adapting a stock calendar component.",
+        "Integrate AI directly into estimate creation rather than adding a separate tool.",
+        "Treat the marketing website and SEO work as part of the product's broader reach.",
       ],
     },
   },

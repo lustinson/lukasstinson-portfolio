@@ -1,3 +1,4 @@
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";

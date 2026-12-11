@@ -1,3 +1,5 @@
+// Analytics: Update docs/analytics.md if this file's tracking behavior changes.
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 "use client";
 
 import {

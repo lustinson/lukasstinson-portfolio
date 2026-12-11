@@ -39,7 +39,11 @@ npm run test:contact  # Run contact route and protection tests
 - React 19.2.3
 - TypeScript
 - Tailwind CSS 4
-- Vercel Analytics
+
+## Project documentation
+
+- [Analytics implementation and event catalog](docs/analytics.md)
+- [Search engine optimization](docs/seo.md)
 
 ## Styling
 
@@ -52,16 +56,6 @@ npm run test:contact  # Run contact route and protection tests
   supported visible text size.
 - Prefer standard Tailwind spacing and breakpoint values. Reserve arbitrary
   values for intrinsic dimensions and composition-specific proportions.
-
-## SEO
-
-Production SEO defaults and the shared identity configuration live in `lib/site.ts`.
-The homepage owns its canonical URL, page-specific metadata, social card metadata,
-and JSON-LD in `app/page.tsx`. Static case studies are generated from shared
-project and case-study content and have route-specific metadata in
-`app/work/[slug]/page.tsx`. Update `app/sitemap.ts` when adding an indexable route,
-and keep `app/robots.ts` pointed at the production sitemap without blocking
-required Next.js assets.
 
 ## Contact
 

@@ -1,3 +1,5 @@
+// Analytics: If any functionality in this file changes, update docs/analytics.md.
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: site.linkedIn }],
   creator: site.name,
+  publisher: site.name,
   robots: {
     index: true,
     follow: true,

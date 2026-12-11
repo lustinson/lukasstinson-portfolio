@@ -1,3 +1,4 @@
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 "use client";
 
 import Image from "next/image";
