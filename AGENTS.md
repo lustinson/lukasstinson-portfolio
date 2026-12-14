@@ -6,11 +6,15 @@ This application should feel distinctive, intentional, and appropriate to its au
 
 Define:
 
-- Primary audience: Recruiters, engineering managers, technical collaborators, and prospective clients evaluating Lukas Stinson.
-- Core user goal: Quickly understand Lukas's experience, technical strengths, education, certifications, and project outcomes.
-- Visual personality: Technical, confident, chronological, and focused, with a dark portfolio presentation, restrained motion, and clear evidence over decoration.
-- Content tone: First-person, concise, specific, and factual. Prefer concrete responsibilities, technologies, and measurable outcomes over broad claims.
-- Critical conversion or user action: Contact Lukas by email and continue evaluation through LinkedIn, GitHub, or credential verification links.
+- Primary audience: Small-business owners and operators, particularly owner-operated teams of 1-5 people with no dedicated technical staff.
+- Primary audience needs: Technology that reduces administrative work without creating another complicated tool or system to manage.
+- Secondary audience: Technical collaborators, development partners, recruiters, and prospective employers.
+- Core user goal: Quickly understand how Lukas can take technical responsibility for systems that simplify day-to-day business operations.
+- Positioning: Lukas helps small businesses build, connect, and maintain practical software systems. The value is not just writing code or installing software; it is reducing the amount of technology business owners have to manage.
+- Visual personality: Technical, confident, practical, and chronological, with a warm neutral portfolio presentation, dark contrast sections, restrained motion, and clear evidence over decoration.
+- Content tone: First-person, approachable, concise, confident but understated, clear and conversational, business-focused, and reassuring rather than salesy.
+- Avoid: AI hype, excessive marketing language, unnecessary jargon, exaggerated promises, repeated value propositions, and developer-focused copy that assumes technical knowledge.
+- Critical conversion or user action: Contact Lukas to discuss a practical next step, then continue evaluation through relevant project, LinkedIn, GitHub, or credential verification links.
 
 ## Build rules
 
@@ -22,6 +26,12 @@ Define:
 - Never edit generated files by hand. Update the source or generator documented for that file.
 - Keep Server Components as the default in Next.js. Add `"use client"` only for browser APIs, state, events, or other client-only behavior.
 - Keep client boundaries small. Pass serializable data across them.
+- Style components with Tailwind utilities first. Use the standard Tailwind scale for typography, spacing, radii, and breakpoints before introducing arbitrary values.
+- Keep `app/globals.css` limited to Tailwind imports, theme tokens, base document behavior, reusable state classes, and effects that utilities cannot express clearly.
+- Keep repeated visual primitives in `components/ui.tsx` or a focused shared component. Do not create large component-specific selector blocks in `globals.css`.
+- Prefer utility classes on semantic markup over BEM-style component classes. Use CSS modules only for genuinely isolated and unusually complex visual behavior.
+- Preserve Space Grotesk as the site's `font-sans` brand face. Do not add or replace a web font without an explicit brand decision.
+- Use `text-xs` as the minimum text size. Do not use smaller font sizes, including in previews, metadata, badges, charts, or mobile layouts.
 - Validate external input at API and system boundaries.
 - Do not expose secrets or server-only values through client components, props, or `NEXT_PUBLIC_` environment variables.
 - Handle errors explicitly using the project's established logging, notification, and fallback patterns.
@@ -47,14 +57,15 @@ Define:
 
 ## Brand system
 
-- The brand is Lukas Stinson's personal software developer portfolio. Preserve a professional technical identity rather than introducing a separate product brand.
-- Colors must come from the project's CSS variables or design tokens. Do not introduce arbitrary colors.
-- Use the global `--background` and `--foreground` CSS variables for page-level light and dark surfaces. The established Tailwind zinc scale provides the neutral UI palette.
-- Preserve the semantic accent system: blue for links and experience, purple for projects, green for education, and orange for certifications. Use accent colors sparingly and consistently.
-- Typography must use the project's defined font families and utility classes.
-- Use Geist Sans as the default typeface and Geist Mono for code or technical details. Do not introduce another font family without a clear reason.
-- Spacing, borders, shadows, and radii should follow established design tokens.
-- Prefer the existing compact radii and subtle `zinc` borders, translucent surfaces, and rules. Keep the interactive timeline readable without turning the site into a dashboard.
+- The brand is Lukas Stinson's personal software consulting portfolio. Preserve a practical, professional technical identity rather than introducing a separate product brand.
+- Colors must come from Tailwind theme utilities, the project's CSS tokens, or the established zinc scale. Do not introduce unrelated arbitrary colors.
+- Use `bg-background` and `text-foreground` for page-level light surfaces. Use `bg-foreground` with light text for intentional dark sections.
+- Preserve the established cobalt accent and lime highlight. Use orange-toned surfaces for certification context without recoloring the original AWS badge.
+- Use Space Grotesk through Tailwind's `font-sans` token and the standard Tailwind monospace stack for `font-mono`.
+- Keep font families centralized in `app/layout.tsx` and the `@theme` font tokens in `app/globals.css`.
+- Use `text-xs` (12px) as the minimum visible text size. Prefer `text-sm` or larger for content and `text-xs` only for compact metadata.
+- Spacing, borders, shadows, and radii should use Tailwind's standard scale. Arbitrary values are reserved for intrinsic dimensions or composition-specific proportions.
+- Prefer compact radii, subtle token or zinc borders, translucent surfaces, and rules. Keep the timeline readable without turning the site into a dashboard.
 - Brand assets must come from the approved asset directory.
 - Do not substitute generic stock imagery when approved brand imagery or illustration is available.
 - Treat files in `public/` as the approved asset directory. The AWS certification badge is a factual credential asset and must retain its original appearance and transparent background.
@@ -92,7 +103,7 @@ Define:
 SEO requirements apply to every public route.
 
 - The production origin is `https://lukasstinson.com`.
-- Search content should establish Lukas Stinson as a software developer with experience in full-stack development, cloud infrastructure, data engineering, and AWS.
+- Search content should establish Lukas Stinson as a software consultant who builds, connects, and maintains practical systems for small businesses, supported by relevant automation, integration, cloud, data, and AWS experience.
 - Every indexable page must export unique `metadata` or `generateMetadata`.
 - Titles should clearly identify the page and product or service.
 - Descriptions should be approximately 120-160 characters and written as useful search snippets.
@@ -131,6 +142,7 @@ After changing a public page, verify the rendered HTML contains:
 - Support iOS Safari, Chrome for Android, Samsung Internet, and common in-app browsers.
 - Test from 320px through wide desktop layouts, plus portrait and landscape orientations.
 - Build mobile-first and add larger breakpoint enhancements progressively.
+- Build responsive composition with Tailwind breakpoint utilities. Add a global custom property only when a value is shared by behavior and presentation, such as a sticky-header offset.
 - Nothing should overflow horizontally, get clipped, or require pinch zoom.
 - Use `dvh` or `svh` for full-height layouts where supported.
 - Account for safe-area insets near device edges.
@@ -147,6 +159,7 @@ Run the narrowest checks that cover the change, then expand when necessary.
 - Run TypeScript validation with `npx tsc --noEmit`.
 - Run ESLint with `npm run lint`, narrowing to changed files when practical.
 - Run `npm run build` for release-level Next.js and metadata validation.
+- Audit changed components for text sizes below `text-xs`, unapproved font changes, and new global component-selector blocks.
 - Add focused tests for new behavior and edge cases.
 - Run relevant unit, integration, and end-to-end tests.
 - Validate changed pages in real browsers at 320px, 390px, 768px, and 1280px.
@@ -155,3 +168,5 @@ Run the narrowest checks that cover the change, then expand when necessary.
 - Verify mobile image sizing, LCP behavior, layout stability, and horizontal overflow.
 - If generated Next.js types are stale after a route change, clear the build cache and restart Next.js before trusting type errors.
 - Update directly related documentation when configuration or integrations change.
+- Treat top-of-file comments that link to documentation as maintenance requirements. Before changing the corresponding feature, read the linked documentation; update it in the same change whenever behavior, configuration, events, or integration details change.
+- When a feature has maintained documentation, add a concise top-of-file documentation link to each primary implementation entry point so future changes are routed back to that documentation.

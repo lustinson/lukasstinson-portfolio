@@ -1,4 +1,6 @@
+// SEO: See docs/seo.md; update it if this file's functionality changes.
 import type { MetadataRoute } from "next";
+import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,5 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...projects.map((project) => ({
+      url: `${site.url}/work/${project.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

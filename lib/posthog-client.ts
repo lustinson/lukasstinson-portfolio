@@ -1,3 +1,4 @@
+// Analytics: Update docs/analytics.md if this file's tracking behavior changes.
 import posthog from "posthog-js";
 
 const isPostHogEnabled = process.env.NODE_ENV === "production";

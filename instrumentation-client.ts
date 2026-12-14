@@ -1,3 +1,4 @@
+// Analytics: If any functionality in this file changes, update docs/analytics.md.
 import posthog from "posthog-js";
 
 if (process.env.NODE_ENV === "production") {
