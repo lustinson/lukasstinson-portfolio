@@ -184,13 +184,8 @@ export default function PortfolioHome() {
               Less to manage.{" "}
               <span className="text-accent">More time for business.</span>
             </h1>
-            <div className="mt-7 sm:flex sm:items-center sm:gap-4 lg:block">
-              <p className="min-w-0 flex-1 text-base leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
-                I&apos;m Lukas Stinson. I help small businesses build, connect
-                and maintain practical software systems, so there is less
-                technology for the owner to manage.
-              </p>
-              <figure className="group relative ml-auto mt-6 w-36 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:ml-0 sm:mt-0 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:w-72 lg:pb-10">
+            <div className="mt-7 flow-root sm:flex sm:items-center sm:gap-4 lg:block">
+              <figure className="group relative float-right ml-4 w-28 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:order-2 sm:float-none sm:ml-0 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:w-72 lg:pb-10">
                 <div
                   className="absolute right-0 top-0 h-[calc(100%-0.625rem)] w-[calc(100%-1rem)] rounded-2xl border border-accent/30 bg-accent-lime lg:h-[calc(100%-1.625rem)] lg:w-[calc(100%-1.75rem)] lg:rounded-3xl"
                   aria-hidden="true"
@@ -201,12 +196,17 @@ export default function PortfolioHome() {
                     alt={site.portrait.alt}
                     width={site.portrait.width}
                     height={site.portrait.height}
-                    sizes="(max-width: 639px) 144px, (max-width: 1023px) 192px, 288px"
+                    sizes="(max-width: 639px) 112px, (max-width: 1023px) 192px, 288px"
                     className="h-full w-full scale-[1.20] object-cover object-[50%_48%] transition-transform duration-700 ease-out group-hover:scale-[1.105]"
                     preload
                   />
                 </div>
               </figure>
+              <p className="min-w-0 flex-1 text-base leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
+                I&apos;m Lukas Stinson. I help small businesses build, connect
+                and maintain practical software systems, so there is less
+                technology for the owner to manage.
+              </p>
             </div>
             <div className="clear-both mt-6 grid grid-cols-2 gap-3 sm:flex sm:gap-3">
               <ButtonLink
