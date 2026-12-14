@@ -6,7 +6,8 @@ export interface ExperienceItem {
   startDate: string;
   endDate?: string;
   endDateLabel?: string;
-  type: "employment" | "contributor" | "project";
+  type: "employment" | "contributor" | "consulting";
+  homepageOrder?: number;
   description: string[];
   highlight?: string;
 }
@@ -55,6 +56,7 @@ export const experience: ExperienceItem[] = [
     startDate: "2026-06",
     endDate: "2026-11",
     type: "employment",
+    homepageOrder: 1,
     description: [
       "Built an Azure-hosted React and Vite trainer portal, owning solution architecture, requirements gathering, infrastructure, deployment, and ongoing enhancements informed by user feedback.",
       "Designed integrations and automated applications to replace manual processes and support trainers and staff across internal workflows.",
@@ -65,26 +67,26 @@ export const experience: ExperienceItem[] = [
     title: "Technical Advisor / Web Developer (Part-time)",
     organization: "DontBonk.ca",
     startDate: "2026-01",
-    type: "contributor",
+    type: "consulting",
+    homepageOrder: 0,
     endDateLabel: "Present",
     description: [
-      "Designed and deployed a production marketing website for an endurance sports nutrition startup, managing hosting and domain configuration.",
-      "Continued development of a headless Shopify storefront to support product launches, online sales, and order fulfillment.",
+      "Completed the initial production launch of a custom Next.js ecommerce site, including hosting, domain setup, Shopify Storefront API integration, and checkout.",
+      "Continue to maintain the live site, PostHog analytics, and integrations, adding improvements and functionality as requested.",
     ],
   },
   {
     id: "dave",
     title: "Full Stack Developer (Part-time)",
-    organization: "Dave",
+    organization: "BuildwithDave",
     location: "Victoria, BC",
     startDate: "2025-12",
     endDate: "2026-06",
     type: "contributor",
+    homepageOrder: 2,
     description: [
-      "Met the co-founders at a networking event, connected over coffee, and joined the team to support its fast-paced product development.",
-      "Worked alongside the co-founders with mentoring from the CTO, gaining practical full-stack experience in a startup environment.",
-      "Designed and built a custom weekly calendar and events experience across a React and TypeScript frontend and Go backend, which users appreciated.",
-      "Assisted with the AI estimate builder, integrated speech-to-text, and optimized the marketing website for SEO.",
+      "Contributed part-time alongside the core team and CTO on product features, integrations, and the marketing website.",
+      "Built a custom weekly calendar across the React and TypeScript frontend and Go backend, assisted with the AI estimate builder, integrated speech-to-text, and improved SEO.",
     ],
   },
   {
@@ -95,11 +97,10 @@ export const experience: ExperienceItem[] = [
     startDate: "2023-05",
     endDate: "2025-11",
     type: "employment",
+    homepageOrder: 3,
     description: [
-      "Designed and maintained AWS Glue ETL pipelines transforming large PostgreSQL datasets for analytics, dashboards, and regulatory reporting.",
-      "Developed partner lead ingestion integrations and migrated legacy pipelines, improving throughput and strengthening the INFIN8 CRM data.",
-      "Led the reporting migration from Power BI to AWS QuickSight.",
-      "Built automated mortgage renewal notifications for deal agents.",
+      "Built and maintained AWS Glue pipelines, PostgreSQL transformations, and partner lead integrations for analytics and reporting.",
+      "Led the reporting migration from Power BI to AWS QuickSight and automated mortgage renewal notifications for deal agents.",
     ],
     highlight:
       "The reporting migration reduced infrastructure costs by $2,500 per month, and the renewal automation contributed to a 50% year-over-year increase in renewal leads.",
@@ -131,6 +132,17 @@ export const experience: ExperienceItem[] = [
     ],
   },
 ];
+
+export const featuredExperience = experience
+  .filter(
+    (item): item is ExperienceItem & { homepageOrder: number } =>
+      item.homepageOrder !== undefined,
+  )
+  .sort((a, b) => a.homepageOrder - b.homepageOrder);
+
+export const earlierExperience = experience.filter(
+  (item) => item.homepageOrder === undefined,
+);
 
 export const education = {
   degree: "Bachelor of Computer Science",

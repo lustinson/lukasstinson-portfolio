@@ -25,6 +25,7 @@ export async function generateMetadata({
 
   const canonicalPath = `/work/${project.slug}`;
   const image = project.desktopPreview ?? site.image.path;
+  const usesBrandImage = !project.desktopPreview;
 
   return {
     title: `${project.name} Case Study`,
@@ -37,7 +38,21 @@ export async function generateMetadata({
       title: `${project.name} Case Study | Lukas Stinson`,
       description: project.caseStudy.description,
       siteName: site.name,
-      images: [{ url: image, alt: `${project.name} website preview` }],
+      images: [
+        {
+          url: image,
+          alt: usesBrandImage
+            ? site.image.alt
+            : `${project.name} website preview`,
+          ...(usesBrandImage
+            ? {
+                type: site.image.type,
+                width: site.image.width,
+                height: site.image.height,
+              }
+            : {}),
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

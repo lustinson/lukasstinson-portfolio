@@ -9,10 +9,88 @@ import {
   routeScrollPendingAttribute,
 } from "@/lib/route-scroll";
 
-const scrollDuration = 800;
+const scrollDuration = 500;
 const scrollReadyTimeout = 3_000;
 
 type SmoothScrollLinkProps = ComponentProps<typeof Link>;
+
+interface ScrollPageToOptions {
+  left: number;
+  top: number;
+  reduceMotion: boolean;
+  onComplete?: () => void;
+}
+
+function scrollPageTo({
+  left,
+  top,
+  reduceMotion,
+  onComplete,
+}: ScrollPageToOptions) {
+  const startX = window.scrollX;
+  const startY = window.scrollY;
+
+  if (
+    reduceMotion ||
+    (Math.abs(left - startX) < 1 && Math.abs(top - startY) < 1)
+  ) {
+    window.scrollTo({ top, left, behavior: "auto" });
+    onComplete?.();
+    return;
+  }
+
+  const root = document.documentElement;
+  const previousScrollBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  let animationFrame = 0;
+  let startedAt: number | null = null;
+  const cancelEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+
+  const cleanup = () => {
+    window.cancelAnimationFrame(animationFrame);
+    for (const eventName of cancelEvents) {
+      window.removeEventListener(eventName, cancel);
+    }
+    root.style.scrollBehavior = previousScrollBehavior;
+  };
+
+  let completed = false;
+  const complete = () => {
+    if (completed) return;
+    completed = true;
+    cleanup();
+    onComplete?.();
+  };
+
+  function cancel() {
+    complete();
+  }
+
+  const animate = (now: number) => {
+    animationFrame = 0;
+    startedAt ??= now;
+    const progress = Math.min((now - startedAt) / scrollDuration, 1);
+    const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+    window.scrollTo({
+      top: startY + (top - startY) * easedProgress,
+      left: startX + (left - startX) * easedProgress,
+      behavior: "auto",
+    });
+
+    if (progress < 1) {
+      animationFrame = window.requestAnimationFrame(animate);
+      return;
+    }
+
+    complete();
+  };
+
+  for (const eventName of cancelEvents) {
+    window.addEventListener(eventName, cancel, { passive: true });
+  }
+  animationFrame = window.requestAnimationFrame(animate);
+}
 
 export function SmoothScrollLink({
   href,
@@ -47,24 +125,61 @@ export function SmoothScrollLink({
       return;
     }
 
-    event.preventDefault();
     const targetPath = `${destination.pathname}${destination.search}`;
     const targetHash = destination.hash;
-    const startX = window.scrollX;
-    const startY = window.scrollY;
+    const currentPath = `${window.location.pathname}${window.location.search}`;
+    const isRouteChange =
+      destination.pathname + destination.search !== currentPath;
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const isRouteChange = destination.href !== window.location.href;
-    const tracksRouteScroll = isRouteChange && !targetHash;
+
+    if (!isRouteChange) {
+      if (!targetHash) return;
+
+      let targetId = targetHash.slice(1);
+      try {
+        targetId = decodeURIComponent(targetId);
+      } catch {
+        // Keep the literal fragment when it is not valid percent encoding.
+      }
+
+      const hashTarget = targetId ? document.getElementById(targetId) : null;
+      if (!hashTarget) return;
+
+      event.preventDefault();
+      if (window.location.href !== destination.href) {
+        window.history.pushState(
+          window.history.state,
+          "",
+          `${destination.pathname}${destination.search}${destination.hash}`,
+        );
+      }
+
+      const scrollPadding = Number.parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop,
+      );
+      scrollPageTo({
+        left: window.scrollX,
+        top: Math.max(
+          hashTarget.getBoundingClientRect().top +
+            window.scrollY -
+            (Number.isFinite(scrollPadding) ? scrollPadding : 0),
+          0,
+        ),
+        reduceMotion,
+      });
+      return;
+    }
+
+    event.preventDefault();
+    const tracksRouteScroll = !targetHash;
 
     if (tracksRouteScroll) {
       document.documentElement.setAttribute(routeScrollPendingAttribute, "");
     }
 
-    if (isRouteChange) {
-      router.push(href, { scroll: false });
-    }
+    router.push(href, { scroll: false });
 
     const finishRouteScroll = () => {
       if (!tracksRouteScroll) return;
@@ -95,50 +210,32 @@ export function SmoothScrollLink({
       }
 
       if (hashTarget) {
-        hashTarget.scrollIntoView({
-          behavior: reduceMotion ? "auto" : "smooth",
-          block: "start",
+        const scrollPadding = Number.parseFloat(
+          getComputedStyle(document.documentElement).scrollPaddingTop,
+        );
+        scrollPageTo({
+          left: window.scrollX,
+          top: Math.max(
+            hashTarget.getBoundingClientRect().top +
+              window.scrollY -
+              (Number.isFinite(scrollPadding) ? scrollPadding : 0),
+            0,
+          ),
+          reduceMotion,
         });
         return;
       }
 
-      if (reduceMotion || (startX === 0 && startY === 0)) {
-        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-        finishRouteScroll();
-        return;
-      }
-
-      const root = document.documentElement;
-      const previousScrollBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = "auto";
-      let startedAt: number | null = null;
-
-      const animate = (now: number) => {
-        startedAt ??= now;
-        const progress = Math.min((now - startedAt) / scrollDuration, 1);
-        const easedProgress = 1 - Math.pow(1 - progress, 3);
-
-        window.scrollTo(
-          startX * (1 - easedProgress),
-          startY * (1 - easedProgress),
-        );
-
-        if (progress < 1) {
-          window.setTimeout(() => animate(performance.now()), 16);
-          return;
-        }
-
-        root.style.scrollBehavior = previousScrollBehavior;
-        finishRouteScroll();
-      };
-
-      animate(performance.now());
+      scrollPageTo({
+        left: 0,
+        top: 0,
+        reduceMotion,
+        onComplete: finishRouteScroll,
+      });
     };
 
     scrollWhenReady();
   };
 
-  return (
-    <Link {...props} href={href} scroll={false} onClick={handleClick} />
-  );
+  return <Link {...props} href={href} onClick={handleClick} />;
 }

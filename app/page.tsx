@@ -19,14 +19,6 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     siteName: site.name,
-    images: [
-      {
-        url: site.image.path,
-        width: site.image.width,
-        height: site.image.height,
-        alt: site.image.alt,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -81,9 +73,9 @@ const structuredData = {
       familyName: "Stinson",
       url: site.url,
       image: `${site.url}${site.portrait.path}`,
-      jobTitle: "Software Developer and Technology Consultant",
+      jobTitle: "Software Consultant and Developer",
       description:
-        "Software developer and technology consultant building full-stack products, cloud infrastructure, data pipelines, integrations, and automation for businesses.",
+        "Software consultant and developer helping small businesses build, connect, and maintain practical software systems that simplify daily operations.",
       email: site.email,
       address: {
         "@type": "PostalAddress",
@@ -111,13 +103,13 @@ const structuredData = {
       ],
       knowsAbout: [
         "AWS",
+        "Small Business Software",
+        "Business Automation",
+        "Software Integrations",
+        "Automated Reporting",
         "Cloud Infrastructure",
         "Data Engineering",
         "Full Stack Development",
-        "Business Automation",
-        "Software Integrations",
-        "Business Software",
-        "Automated Reporting",
         "Practical AI",
         "Next.js",
         "PostgreSQL",

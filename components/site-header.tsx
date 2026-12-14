@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import { capturePostHogEvent } from "@/lib/posthog-client";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/icons";
@@ -15,16 +16,56 @@ import {
 const navigation = [
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
-  { label: "About", href: "/#about" },
+  { label: "Approach", href: "/#about" },
   { label: "Experience", href: "/#experience" },
 ];
+
+const activeSectionLine = 120;
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const scrollProgressRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let animationFrame = 0;
+
+    const updateScrollProgress = () => {
+      animationFrame = 0;
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        scrollable > 0
+          ? Math.min(Math.max(window.scrollY / scrollable, 0), 1)
+          : 0;
+
+      scrollProgressRef.current?.style.setProperty(
+        "--scroll-progress",
+        progress.toString(),
+      );
+    };
+
+    const scheduleScrollProgress = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(updateScrollProgress);
+    };
+
+    scheduleScrollProgress();
+    window.addEventListener("scroll", scheduleScrollProgress, {
+      passive: true,
+    });
+    window.addEventListener("resize", scheduleScrollProgress, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", scheduleScrollProgress);
+      window.removeEventListener("resize", scheduleScrollProgress);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
 
   useEffect(() => {
     const sections = navigation
@@ -33,28 +74,61 @@ export function SiteHeader() {
         return document.querySelector<HTMLElement>(hash);
       })
       .filter((section): section is HTMLElement => Boolean(section));
+    const intersectingSections = new Set<string>();
+    let observer: IntersectionObserver | undefined;
 
-    const updateScrollState = () => {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(
-        scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0,
+    if (!sections.length || !("IntersectionObserver" in window)) {
+      const resetFrame = window.requestAnimationFrame(() =>
+        setActiveSection(""),
+      );
+      return () => window.cancelAnimationFrame(resetFrame);
+    }
+
+    const observeActiveSection = () => {
+      observer?.disconnect();
+      intersectingSections.clear();
+
+      const bottomMargin = Math.max(
+        window.innerHeight - activeSectionLine - 1,
+        0,
+      );
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              intersectingSections.add(entry.target.id);
+            } else {
+              intersectingSections.delete(entry.target.id);
+            }
+          }
+
+          const current = sections
+            .filter((section) => intersectingSections.has(section.id))
+            .at(-1);
+
+          setActiveSection((previous) =>
+            previous === (current?.id ?? "")
+              ? previous
+              : (current?.id ?? ""),
+          );
+        },
+        {
+          rootMargin: `-${activeSectionLine}px 0px -${bottomMargin}px 0px`,
+          threshold: 0,
+        },
       );
 
-      const current = sections
-        .filter((section) => section.getBoundingClientRect().top <= 120)
-        .at(-1);
-
-      setActiveSection(current?.id ?? "");
+      for (const section of sections) {
+        observer.observe(section);
+      }
     };
 
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState);
+    observeActiveSection();
+    window.addEventListener("resize", observeActiveSection, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
+      observer?.disconnect();
+      window.removeEventListener("resize", observeActiveSection);
     };
   }, []);
 
@@ -108,13 +182,17 @@ export function SiteHeader() {
     };
   }, [menuOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    flushSync(() => setMenuOpen(false));
+    document.body.classList.remove("menu-open");
+  };
 
   return (
     <header className="sticky top-0 z-50 h-[82px] border-b border-foreground/10 bg-background/90 backdrop-blur-xl">
       <div
-        className="absolute -bottom-px left-0 h-0.5 w-full origin-left bg-accent"
-        style={{ transform: `scaleX(${scrollProgress / 100})` }}
+        ref={scrollProgressRef}
+        className="absolute -bottom-px left-0 h-0.5 w-full origin-left transform-gpu bg-accent will-change-transform"
+        style={{ transform: "scaleX(var(--scroll-progress, 0))" }}
         aria-hidden="true"
       />
       <SectionShell className="flex h-full items-center justify-between gap-6">
@@ -199,6 +277,11 @@ export function SiteHeader() {
               className="flex min-h-[74px] items-center gap-5 border-b border-white/15 text-3xl font-semibold tracking-tight"
               onClick={closeMenu}
               tabIndex={menuOpen ? 0 : -1}
+              aria-current={
+                activeSection === item.href.slice(item.href.indexOf("#") + 1)
+                  ? "location"
+                  : undefined
+              }
             >
               <span className="text-xs font-semibold text-accent-lime">
                 0{index + 1}

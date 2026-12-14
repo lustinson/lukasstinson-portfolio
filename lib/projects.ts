@@ -22,6 +22,7 @@ export interface ProjectCaseStudy {
   architecture: CaseStudyArchitecture[];
   features: string[];
   decisions: string[];
+  outcomes: string[];
   confidentialityNote?: string;
 }
 
@@ -54,23 +55,23 @@ export const projects: Project[] = [
     categoryLabel: "Connected online store",
     role: "Technical Advisor / Web Developer",
     dateLabel: "Jan 2026 to present",
-    headline: "A connected online store, from first visit to checkout.",
+    headline: "A live ecommerce experience, built to keep improving.",
     summary:
-      "I built a custom ecommerce experience for a Canadian endurance nutrition brand, connecting its website, online store, checkout and marketing tools.",
+      "Built a custom ecommerce experience for a Canadian endurance nutrition brand, connecting its online store, checkout and marketing tools.",
     contributionSummary:
-      "One connected foundation gives the team a polished brand experience, a dependable path to purchase and room to grow without rebuilding the entire storefront.",
+      "With the production launch complete, DontBonk has one connected experience from product discovery to checkout and a supported foundation for ongoing improvements.",
     highlights: [
       {
-        title: "Clear shopping journey",
-        description: "Brand, product education and purchasing work together.",
+        title: "Production launch",
+        description: "The custom website and connected storefront are live.",
       },
       {
-        title: "Connected commerce",
-        description: "The storefront and checkout share dependable product data.",
+        title: "Connected checkout",
+        description: "Product discovery, cart and Shopify checkout work together.",
       },
       {
-        title: "Built for the next launch",
-        description: "The custom experience can evolve as the product range grows.",
+        title: "Ongoing improvements",
+        description: "New features and integrations continue to be added as requested.",
       },
     ],
     technologies: [
@@ -86,24 +87,24 @@ export const projects: Project[] = [
     previewTone: "cobalt",
     caseStudy: {
       description:
-        "How Lukas Stinson built a connected ecommerce experience for DontBonk, from brand storytelling and marketing to the online store and checkout.",
+        "How Lukas Stinson launched and continues to improve a custom ecommerce experience for DontBonk, from the online store to checkout and analytics.",
       lead:
-        "A custom ecommerce experience for a Canadian endurance nutrition brand, with the website, online store, checkout and marketing tools designed as one connected system.",
+        "DontBonk needed a custom ecommerce system that felt like its brand and handled real online sales. I completed the initial production launch and continue to maintain the site and add requested improvements.",
       background:
         "DontBonk is an endurance sports nutrition brand built around a simple product promise: familiar, high-carbohydrate fuel for athletes who want to avoid bonking.",
       problem:
-        "The business needed a credible production presence that could explain the product, support a growing launch, and evolve into a flexible online sales experience without turning the brand site into a rigid theme-dependent storefront.",
+        "The business needed one dependable place to explain the product, present the brand, sell online and connect the checkout and marketing tools used behind the scenes.",
       objectives: [
-        "Launch and maintain a polished, responsive marketing website.",
-        "Configure dependable hosting and domain delivery for the production site.",
-        "Create a headless Shopify path for product launches, online sales, and fulfillment.",
-        "Keep the checkout experience, product information, and analytics connected.",
+        "Launch a polished, responsive website and online shopping experience.",
+        "Connect product information and cart activity to Shopify checkout and fulfillment.",
+        "Keep hosting, domains, marketing tools, and analytics working as one system.",
+        "Maintain the live site and add useful features without rebuilding the experience.",
       ],
       contributions: [
-        "Designed and deployed the production marketing website.",
-        "Managed hosting and domain configuration.",
-        "Continued work on the headless Shopify storefront and launch functionality.",
-        "Integrated the frontend approach around Next.js, TypeScript, the Storefront API, and PostHog analytics.",
+        "Built and deployed the custom production website and completed the initial ecommerce launch.",
+        "Connected the Next.js frontend to Shopify product data, cart functionality, and checkout through the Storefront API.",
+        "Managed production hosting and domain configuration and connected marketing analytics through PostHog.",
+        "Continue to make improvements and add functionality as requested while maintaining the live experience.",
       ],
       architecture: [
         {
@@ -132,44 +133,50 @@ export const projects: Project[] = [
         },
       ],
       features: [
-        "Responsive product storytelling and prominent shop navigation.",
-        "A brand-specific frontend rather than a stock ecommerce template.",
-        "A developing product and cart experience backed by Shopify.",
+        "Responsive product storytelling and a brand-specific frontend.",
+        "A live product and cart experience backed by Shopify.",
         "Checkout handoff through Shopify's commerce infrastructure.",
         "Production analytics and event instrumentation through PostHog.",
+        "Ongoing releases for requested improvements and additional functionality.",
       ],
       decisions: [
         "Keep the brand experience separate from Shopify's theme layer.",
-        "Keep product, payment, and fulfillment responsibilities with a mature commerce platform.",
+        "Keep product, payment, and fulfillment responsibilities with Shopify's established commerce platform.",
         "Treat hosting, domains, analytics, and storefront behavior as one production system.",
-        "Preserve a clear path from marketing content to shopping without disrupting the brand.",
+        "Release improvements incrementally now that the initial production launch is complete.",
+      ],
+      outcomes: [
+        "The production ecommerce experience is live.",
+        "Visitors can move from brand and product information into a Shopify-backed cart and checkout.",
+        "PostHog analytics is connected to the live product experience.",
+        "The site has a maintained foundation for further features and integrations.",
       ],
     },
   },
   {
     slug: "dave",
-    name: "Dave",
+    name: "BuildwithDave",
     category: "product",
     categoryLabel: "Small-business operations",
     role: "Part-time Full Stack Developer",
     dateLabel: "Dec 2025 to Jun 2026",
-    headline: "Adding features and integrations to contractor software.",
+    headline: "Practical product improvements for independent contractors.",
     summary:
-      "After approaching Dave's co-founders at a networking event, we grabbed coffee, connected quickly, and I started helping with their product while learning the codebase and team environment.",
+      "Contributed full-stack development to a business management platform designed to help independent contractors manage projects, clients and everyday operations.",
     contributionSummary:
-      "I supported fast-paced full-stack development with the CTO while building startup experience and helping the team keep momentum as they brought the product to market.",
+      "I contributed focused features and integrations to an existing platform while the core team retained ownership of the product, priorities and wider technical direction.",
     highlights: [
       {
         title: "Custom weekly calendar",
-        description: "Created a purpose-built events view appreciated by users.",
+        description: "Built a purpose-designed events view for contractor work.",
       },
       {
-        title: "AI-assisted estimating",
-        description: "Supported the estimate builder with practical AI workflows.",
+        title: "Connected workflows",
+        description: "Supported estimating, voice input and product integrations.",
       },
       {
-        title: "Connected experience",
-        description: "Added integrations and optimized the marketing site's SEO.",
+        title: "Public-site support",
+        description: "Made substantial marketing website and SEO improvements.",
       },
     ],
     technologies: [
@@ -185,22 +192,22 @@ export const projects: Project[] = [
     previewTone: "lime",
     caseStudy: {
       description:
-        "How Lukas Stinson supported Dave's fast-paced product development, gained full-stack startup experience, and shipped substantial features and integrations.",
+        "How Lukas Stinson contributed full-stack development to BuildwithDave, helping independent contractors manage projects, clients, and daily work.",
       lead:
-        "After approaching Dave's co-founders at a networking event, I grabbed coffee with them, hit it off, and began helping with the product while getting up to speed in their environment. The role became a valuable opportunity to gain full-stack development experience in a startup.",
+        "BuildwithDave is a business management platform for independent contractors. I contributed part-time alongside the core team, building features across the product, backend and marketing site.",
       background:
         "Dave is software for contractors that need a simpler way to build estimates, manage jobs, send invoices, organize events, and follow up on work.",
       problem:
-        "The CTO and co-founders were focused on bringing the product to market and needed an extra set of hands to maintain development momentum across an expanding application.",
+        "The core team was bringing an established product to market and needed additional development capacity without slowing product ownership or changing the wider technical direction.",
       objectives: [
-        "Support the CTO with fast-paced product development while the team focused on bringing Dave to market.",
-        "Get familiar with the existing codebase and development environment quickly.",
-        "Contribute useful product features and integrations where the team needed extra capacity.",
-        "Gain practical full-stack development experience in a startup environment.",
+        "Learn the existing product and development environment quickly.",
+        "Add useful features without rebuilding or fragmenting the platform.",
+        "Support contractor workflows with a purpose-built calendar and connected tools.",
+        "Improve the public marketing site and its search visibility.",
       ],
       contributions: [
-        "Joined the established product team and worked alongside the co-founders, with mentoring from the CTO.",
-        "Designed and built a completely custom weekly calendar and events experience across the React and TypeScript frontend and Go backend, which users appreciated.",
+        "Worked as a part-time contributor alongside the core team and CTO from December 2025 to June 2026.",
+        "Designed and built a custom weekly calendar and events experience across the React and TypeScript frontend and Go backend.",
         "Assisted with the AI estimate builder and its integration into the contractor workflow.",
         "Implemented a speech-to-text integration for the product.",
         "Worked extensively on the marketing website and optimized its SEO.",
@@ -232,7 +239,7 @@ export const projects: Project[] = [
         },
       ],
       features: [
-        "A custom weekly calendar and events system built for contractor work and appreciated by users.",
+        "A custom weekly calendar and events system built for contractor work.",
         "AI assistance built into the estimate workflow.",
         "Speech-to-text integrated into the product experience.",
         "Typed React and Next.js interfaces connected to Go services.",
@@ -244,13 +251,18 @@ export const projects: Project[] = [
         "Integrate AI directly into estimate creation rather than adding a separate tool.",
         "Treat the marketing website and SEO work as part of the product's broader reach.",
       ],
+      outcomes: [
+        "The product gained a custom weekly calendar designed for contractor scheduling.",
+        "AI assistance and speech-to-text were connected to specific steps in existing product workflows.",
+        "The marketing website received substantial implementation and SEO work.",
+      ],
     },
   },
   {
     slug: "8twelve-mortgage",
     name: "8Twelve Mortgage",
     category: "data",
-    categoryLabel: "Data & automated reporting",
+    categoryLabel: "Reporting and operations",
     role: "Software Developer",
     dateLabel: "May 2023 to Nov 2025",
     headline: "Making business data easier to use.",
@@ -284,7 +296,7 @@ export const projects: Project[] = [
     previewTone: "navy",
     caseStudy: {
       description:
-        "How Lukas Stinson helped 8Twelve Mortgage bring operational data together and reduce manual reporting and renewal follow-up work.",
+        "How Lukas Stinson automated reporting and data workflows for 8Twelve Mortgage with AWS pipelines, integrations, and renewal notifications.",
       lead:
         "Automated data pipelines and reporting systems that turned scattered operational information into something the business could use with less manual work.",
       background:
@@ -343,6 +355,12 @@ export const projects: Project[] = [
         "Validate and normalize data before it reached reporting consumers.",
         "Represent repeatable infrastructure through AWS CDK where appropriate.",
         "Automate a specific operational notification instead of adding another manual report.",
+      ],
+      outcomes: [
+        "Reporting moved from Power BI to AWS QuickSight.",
+        "The reporting migration reduced infrastructure costs by $2,500 per month.",
+        "Renewal automation contributed to a 50% year-over-year increase in renewal leads.",
+        "Partner lead ingestion and large-scale reporting workflows were automated for repeatable use.",
       ],
       confidentialityNote:
         "Architecture is intentionally described at a system level. Private schemas, customer data, credentials, and proprietary workflows are excluded.",

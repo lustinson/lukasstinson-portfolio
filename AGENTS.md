@@ -6,11 +6,15 @@ This application should feel distinctive, intentional, and appropriate to its au
 
 Define:
 
-- Primary audience: Recruiters, engineering managers, technical collaborators, and prospective clients evaluating Lukas Stinson.
-- Core user goal: Quickly understand Lukas's experience, technical strengths, education, certifications, and project outcomes.
-- Visual personality: Technical, confident, chronological, and focused, with a warm neutral portfolio presentation, dark contrast sections, restrained motion, and clear evidence over decoration.
-- Content tone: First-person, concise, specific, and factual. Prefer concrete responsibilities, technologies, and measurable outcomes over broad claims.
-- Critical conversion or user action: Contact Lukas by email and continue evaluation through LinkedIn, GitHub, or credential verification links.
+- Primary audience: Small-business owners and operators, particularly owner-operated teams of 1-5 people with no dedicated technical staff.
+- Primary audience needs: Technology that reduces administrative work without creating another complicated tool or system to manage.
+- Secondary audience: Technical collaborators, development partners, recruiters, and prospective employers.
+- Core user goal: Quickly understand how Lukas can take technical responsibility for systems that simplify day-to-day business operations.
+- Positioning: Lukas helps small businesses build, connect, and maintain practical software systems. The value is not just writing code or installing software; it is reducing the amount of technology business owners have to manage.
+- Visual personality: Technical, confident, practical, and chronological, with a warm neutral portfolio presentation, dark contrast sections, restrained motion, and clear evidence over decoration.
+- Content tone: First-person, approachable, concise, confident but understated, clear and conversational, business-focused, and reassuring rather than salesy.
+- Avoid: AI hype, excessive marketing language, unnecessary jargon, exaggerated promises, repeated value propositions, and developer-focused copy that assumes technical knowledge.
+- Critical conversion or user action: Contact Lukas to discuss a practical next step, then continue evaluation through relevant project, LinkedIn, GitHub, or credential verification links.
 
 ## Build rules
 
@@ -53,7 +57,7 @@ Define:
 
 ## Brand system
 
-- The brand is Lukas Stinson's personal software developer portfolio. Preserve a professional technical identity rather than introducing a separate product brand.
+- The brand is Lukas Stinson's personal software consulting portfolio. Preserve a practical, professional technical identity rather than introducing a separate product brand.
 - Colors must come from Tailwind theme utilities, the project's CSS tokens, or the established zinc scale. Do not introduce unrelated arbitrary colors.
 - Use `bg-background` and `text-foreground` for page-level light surfaces. Use `bg-foreground` with light text for intentional dark sections.
 - Preserve the established cobalt accent and lime highlight. Use orange-toned surfaces for certification context without recoloring the original AWS badge.
@@ -99,7 +103,7 @@ Define:
 SEO requirements apply to every public route.
 
 - The production origin is `https://lukasstinson.com`.
-- Search content should establish Lukas Stinson as a software developer with experience in full-stack development, cloud infrastructure, data engineering, and AWS.
+- Search content should establish Lukas Stinson as a software consultant who builds, connects, and maintains practical systems for small businesses, supported by relevant automation, integration, cloud, data, and AWS experience.
 - Every indexable page must export unique `metadata` or `generateMetadata`.
 - Titles should clearly identify the page and product or service.
 - Descriptions should be approximately 120-160 characters and written as useful search snippets.

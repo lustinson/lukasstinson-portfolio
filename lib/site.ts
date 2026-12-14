@@ -1,9 +1,9 @@
 // SEO: See docs/seo.md; update it if this file's functionality changes.
 export const site = {
   name: "Lukas Stinson",
-  title: "Lukas Stinson | Software Developer & Technology Consultant",
+  title: "Lukas Stinson | Practical Software for Small Businesses",
   description:
-    "Lukas Stinson is a software developer and technology consultant building full-stack products, cloud infrastructure, data pipelines, and AWS solutions.",
+    "Lukas Stinson helps small businesses build, connect, and maintain practical software systems that reduce admin work and simplify daily operations.",
   url: "https://lukasstinson.com",
   email: "stinser01@gmail.com",
   linkedIn: "https://www.linkedin.com/in/lukasstinson422/",
@@ -20,20 +20,30 @@ export const site = {
     alt: "Lukas Stinson in the mountains in British Columbia",
   },
   image: {
-    path: "/og.png",
-    alt: "Lukas Stinson, software developer and technology consultant",
-    width: 1024,
-    height: 1024,
+    path: "/opengraph-image",
+    alt: "Lukas Stinson, software and automation consultant in Victoria, BC",
+    type: "image/png",
+    width: 1200,
+    height: 630,
+    positioning: "Software & Automation Consulting",
+    headline: [
+      "Fewer things to",
+      "worry about.",
+      "More room to run",
+      "your business.",
+    ],
   },
 } as const;
 
 export const siteKeywords = [
   "Lukas Stinson",
-  "Software Developer",
-  "Technology Consultant",
-  "Full Stack Developer",
+  "Small Business Software",
+  "Software Consultant",
   "Business Automation",
   "Software Integrations",
+  "Workflow Automation",
+  "Business Operations",
+  "Full Stack Developer",
   "Cloud Infrastructure",
   "Data Engineering",
   "Practical AI",

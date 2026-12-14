@@ -15,6 +15,7 @@ import { ContactServiceLink } from "@/components/contact-service-link";
 import { CredentialVerificationLink } from "@/components/credential-verification-link";
 import { ProjectShowcase } from "@/components/project-showcase";
 import { Reveal } from "@/components/reveal";
+import { RevealEnhancer } from "@/components/reveal-enhancer";
 import { SiteHeader } from "@/components/site-header";
 import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import {
@@ -29,9 +30,11 @@ import {
 import {
   certification,
   education,
-  experience,
+  earlierExperience,
+  featuredExperience,
   services,
   skillGroups,
+  type ExperienceItem,
 } from "@/lib/portfolio-data";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
@@ -57,6 +60,12 @@ const formatExperienceDate = (date: string) =>
 const sectionTitleClass =
   "max-w-4xl text-4xl font-semibold tracking-[-0.05em] leading-none sm:text-5xl lg:text-6xl";
 
+const experienceTypeLabel = {
+  employment: "Employment",
+  contributor: "Part-time contributor",
+  consulting: "Ongoing consulting",
+} satisfies Record<ExperienceItem["type"], string>;
+
 function ContactFallbacks({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
@@ -80,9 +89,81 @@ function ContactFallbacks({ className = "" }: { className?: string }) {
   );
 }
 
+function ExperienceDate({ item }: { item: ExperienceItem }) {
+  return (
+    <div className="text-xs font-semibold text-muted">
+      <time dateTime={item.startDate}>
+        {formatExperienceDate(item.startDate)}
+      </time>
+      <span aria-hidden="true"> / </span>
+      {item.endDate ? (
+        <time dateTime={item.endDate}>{formatExperienceDate(item.endDate)}</time>
+      ) : (
+        <span>{item.endDateLabel ?? "Present"}</span>
+      )}
+    </div>
+  );
+}
+
+function FeaturedExperience({
+  item,
+  index,
+}: {
+  item: ExperienceItem;
+  index: number;
+}) {
+  return (
+    <Reveal delay={index * 0.055}>
+      <article className="relative pb-11 pl-8">
+        <span
+          className={`absolute left-0 top-2 size-3 rounded-full border-[3px] border-background ${
+            item.type === "employment"
+              ? "bg-accent ring-1 ring-accent"
+              : "bg-accent-lime ring-1 ring-accent-lime/60"
+          }`}
+          aria-hidden="true"
+        />
+        <ExperienceDate item={item} />
+        <div className="mt-4.5">
+          <p className="mb-2 text-xs font-semibold text-accent">
+            {experienceTypeLabel[item.type]}
+          </p>
+          <h4 className="text-2xl font-semibold tracking-tight leading-snug sm:text-3xl lg:text-4xl">
+            {item.title}
+          </h4>
+          <strong className="mt-2 block text-sm font-semibold">
+            {item.organization}
+          </strong>
+          {item.location && (
+            <span className="mt-2 block text-sm text-muted">
+              {item.location}
+            </span>
+          )}
+        </div>
+        <ul className="mt-5 grid gap-2.5 text-sm leading-relaxed text-muted">
+          {item.description.map((description) => (
+            <li
+              key={description}
+              className="relative pl-4 before:absolute before:left-0 before:top-[0.72em] before:size-1 before:rounded-full before:bg-accent"
+            >
+              {description}
+            </li>
+          ))}
+        </ul>
+        {item.highlight && (
+          <p className="mt-5 border-l-[3px] border-accent-lime bg-accent-lime/15 px-5 py-4.5 text-sm font-medium leading-relaxed">
+            {item.highlight}
+          </p>
+        )}
+      </article>
+    </Reveal>
+  );
+}
+
 export default function PortfolioHome() {
   return (
     <>
+      <RevealEnhancer />
       <SiteHeader />
       <main>
         <section
@@ -103,13 +184,13 @@ export default function PortfolioHome() {
               Less to manage.{" "}
               <span className="text-accent">More time for business.</span>
             </h1>
-            <div className="mt-7 flex items-center gap-4 lg:block">
-              <p className="min-w-0 flex-1 text-lg leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
-                I&apos;m Lukas Stinson, a software developer and technology
-                consultant. I build reliable systems that take technical
-                busywork off your plate.
+            <div className="mt-7 sm:flex sm:items-center sm:gap-4 lg:block">
+              <p className="min-w-0 flex-1 text-base leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
+                I&apos;m Lukas Stinson. I help small businesses build, connect
+                and maintain practical software systems, so there is less
+                technology for the owner to manage.
               </p>
-              <figure className="group relative m-0 w-36 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:mt-0 lg:w-72 lg:pb-10">
+              <figure className="group relative ml-auto mt-6 w-36 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:ml-0 sm:mt-0 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:w-72 lg:pb-10">
                 <div
                   className="absolute right-0 top-0 h-[calc(100%-0.625rem)] w-[calc(100%-1rem)] rounded-2xl border border-accent/30 bg-accent-lime lg:h-[calc(100%-1.625rem)] lg:w-[calc(100%-1.75rem)] lg:rounded-3xl"
                   aria-hidden="true"
@@ -246,35 +327,31 @@ export default function PortfolioHome() {
         <section
           id="about"
           className="bg-foreground py-22 text-white lg:py-28"
-          aria-labelledby="about-title"
+          aria-labelledby="approach-title"
         >
           <SectionShell>
             <Reveal className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(18.75rem,0.85fr)] lg:gap-x-20">
               <div className="lg:col-span-2">
                 <p className={`${sectionKickerClass} text-accent-lime`}>
-                  A CLEAR POINT OF VIEW
+                  MY APPROACH
                 </p>
                 <h2
-                  id="about-title"
+                  id="approach-title"
                   className="max-w-5xl text-5xl font-semibold tracking-[-0.06em] leading-none sm:text-6xl lg:text-7xl"
                 >
-                  Technology should make things easier.
+                  My goal is simple: give business owners fewer things to
+                  manage.
                 </h2>
               </div>
               <div className="max-w-3xl self-start text-lg leading-relaxed tracking-tight text-zinc-300 sm:text-xl">
                 <p>
-                  I sell fewer things for business owners to worry about.
+                  That starts with understanding the business workflow, not
+                  choosing software first.
                 </p>
                 <p className="mt-6">
-                  My work spans customer-facing products, internal tools,
-                  integrations and data systems. I can connect the pieces, but
-                  the standard stays simple: make work clearer, safer and easier
-                  for the people running the business.
-                </p>
-                <p className="mt-6">
-                  The goal is practical: leave the business with a system that
-                  works reliably, makes sense to its users and does not create a
-                  new problem to manage.
+                  I build around how people already work, avoid tools that add
+                  more overhead than they remove, and leave the business with a
+                  maintainable system I can help keep running.
                 </p>
               </div>
               <div
@@ -284,18 +361,23 @@ export default function PortfolioHome() {
                 {[
                   [
                     "01",
-                    "Start with the workflow",
-                    "Understand the handoffs, constraints, and actual point of friction.",
+                    "Start with the business workflow",
+                    "Find the handoffs, repeated steps and decisions that actually slow the day down.",
                   ],
                   [
                     "02",
-                    "Build for the operator",
-                    "Make the important path clear, dependable, and pleasant to use.",
+                    "Build around the people doing the work",
+                    "Make the important path fit the way the business already operates.",
                   ],
                   [
                     "03",
-                    "Leave a maintainable system",
-                    "Use proven tools, explicit decisions, and a deployment the team can own.",
+                    "Avoid unnecessary software",
+                    "Use the smallest dependable combination of tools and custom work that solves the problem.",
+                  ],
+                  [
+                    "04",
+                    "Keep the system running",
+                    "Build it to be maintained and take responsibility for the technical handoff and operation.",
                   ],
                 ].map(([number, title, description]) => (
                   <div
@@ -332,50 +414,43 @@ export default function PortfolioHome() {
                 </h2>
               </div>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
-                Full-stack delivery, data engineering, integrations, and
-                infrastructure work across startups, established businesses,
-                and team environments.
+                A concise view of recent client work, contributor projects,
+                employment, education, and certifications.
               </p>
             </div>
 
             <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(19.375rem,0.65fr)] lg:gap-22">
-              <div
-                className="relative before:absolute before:bottom-2.5 before:left-1.25 before:top-2 before:w-px before:bg-foreground/20"
-                aria-label="Professional experience"
-              >
-                {experience.map((item, index) => (
-                  <Reveal key={item.id} delay={index * 0.055}>
-                    <article className="relative pb-14 pl-8">
-                      <span
-                        className={`absolute left-0 top-2 size-3 rounded-full border-[3px] border-background ${
-                          item.type === "contributor"
-                            ? "bg-accent-lime ring-1 ring-accent-lime/60"
-                            : "bg-accent ring-1 ring-accent"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <div className="text-xs font-semibold text-muted">
-                        <time dateTime={item.startDate}>
-                          {formatExperienceDate(item.startDate)}
-                        </time>
-                        <span aria-hidden="true"> / </span>
-                        {item.endDate ? (
-                          <time dateTime={item.endDate}>
-                            {formatExperienceDate(item.endDate)}
-                          </time>
-                        ) : (
-                          <span>{item.endDateLabel ?? "Present"}</span>
-                        )}
-                      </div>
-                      <div className="mt-4.5">
-                        <p className="mb-2 text-xs font-semibold text-accent">
-                          {item.type === "contributor"
-                            ? "Contributor role"
-                            : "Employment"}
+              <div aria-label="Professional experience">
+                <h3 className="text-xl font-semibold tracking-tight">
+                  Recent and relevant work
+                </h3>
+                <div className="relative mt-8 before:absolute before:bottom-2.5 before:left-1.25 before:top-2 before:w-px before:bg-foreground/20">
+                  {featuredExperience.map((item, index) => (
+                    <FeaturedExperience
+                      key={item.id}
+                      item={item}
+                      index={index}
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-4 border-t border-line pt-9">
+                  <h3 className="text-xl font-semibold tracking-tight">
+                    Earlier experience
+                  </h3>
+                  <div className="mt-5 grid gap-x-8 sm:grid-cols-2">
+                    {earlierExperience.map((item) => (
+                      <article
+                        key={item.id}
+                        className="border-b border-line py-6"
+                      >
+                        <ExperienceDate item={item} />
+                        <p className="mt-3 text-xs font-semibold text-accent">
+                          {experienceTypeLabel[item.type]}
                         </p>
-                        <h3 className="text-2xl font-semibold tracking-tight leading-snug sm:text-3xl lg:text-4xl">
+                        <h4 className="mt-2 text-lg font-semibold tracking-tight leading-snug">
                           {item.title}
-                        </h3>
+                        </h4>
                         <strong className="mt-2 block text-sm font-semibold">
                           {item.organization}
                         </strong>
@@ -384,25 +459,15 @@ export default function PortfolioHome() {
                             {item.location}
                           </span>
                         )}
-                      </div>
-                      <ul className="mt-6 grid gap-2.5 text-sm leading-relaxed text-muted">
-                        {item.description.map((description) => (
-                          <li
-                            key={description}
-                            className="relative pl-4 before:absolute before:left-0 before:top-[0.72em] before:size-1 before:rounded-full before:bg-accent"
-                          >
-                            {description}
-                          </li>
-                        ))}
-                      </ul>
-                      {item.highlight && (
-                        <p className="mt-6 border-l-[3px] border-accent-lime bg-accent-lime/15 px-5 py-4.5 text-sm font-medium leading-relaxed">
-                          {item.highlight}
-                        </p>
-                      )}
-                    </article>
-                  </Reveal>
-                ))}
+                        <ul className="mt-4 grid gap-2 text-sm leading-relaxed text-muted">
+                          {item.description.map((description) => (
+                            <li key={description}>{description}</li>
+                          ))}
+                        </ul>
+                      </article>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <aside className="grid gap-4.5 self-start lg:sticky lg:top-[110px]">
@@ -540,8 +605,8 @@ export default function PortfolioHome() {
               </div>
               <div>
                 <p className="mb-6 max-w-md text-base leading-relaxed text-zinc-300">
-                  Have a question, an idea, or something you&apos;d like help with? 
-                  Send me a message below or reach out by email. I&apos;d love to hear from you.
+                  Tell me what&apos;s taking too much time, or what you&apos;d
+                  like to improve. We can figure out a practical next step.
                 </p>
                 <ContactForm />
                 <ContactFallbacks className="mt-4 lg:hidden" />
@@ -552,7 +617,7 @@ export default function PortfolioHome() {
       </main>
 
       <footer className="border-t border-line bg-background py-11">
-        <SectionShell className="grid gap-9 sm:grid-cols-[1.5fr_1fr_1fr_auto] sm:items-start">
+        <SectionShell className="grid gap-9 sm:grid-cols-[1.5fr_1fr_1fr_auto] sm:items-start lg:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
           <div className="flex items-center gap-4">
             <BrandMark />
             <p className="max-w-xs text-sm leading-relaxed text-muted">
@@ -560,17 +625,17 @@ export default function PortfolioHome() {
             </p>
           </div>
           <nav
-            className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold"
+            className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold lg:flex-nowrap"
             aria-label="Footer navigation"
           >
             <SmoothScrollLink href="#work">Work</SmoothScrollLink>
             <SmoothScrollLink href="#services">Services</SmoothScrollLink>
-            <SmoothScrollLink href="#about">About</SmoothScrollLink>
+            <SmoothScrollLink href="#about">Approach</SmoothScrollLink>
             <SmoothScrollLink href="#experience">
               Experience
             </SmoothScrollLink>
           </nav>
-          <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold">
+          <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm font-semibold lg:flex-nowrap">
             <a href={`mailto:${site.email}`}>Email</a>
             <a href={site.linkedIn} target="_blank" rel="noopener noreferrer">
               LinkedIn

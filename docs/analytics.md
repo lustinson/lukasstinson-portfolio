@@ -208,7 +208,10 @@ analytics properties.
 
 Purpose: Measures case-study entry from a portfolio project card.
 
-Implementation: `components/project-showcase.tsx`
+Implementation:
+
+- Static project markup: `components/project-showcase.tsx`
+- Named click capture: `components/project-analytics-link.tsx`
 
 Properties:
 
@@ -224,7 +227,10 @@ Use the project's stable slug rather than its display name.
 Purpose: Measures clicks on the large preview/image treatment that opens a
 case study.
 
-Implementation: `components/project-showcase.tsx`
+Implementation:
+
+- Static project preview markup: `components/project-showcase.tsx`
+- Named click capture: `components/project-analytics-link.tsx`
 
 Properties:
 
@@ -241,7 +247,10 @@ be compared.
 Purpose: Measures outbound visits to a project's live website from the
 homepage.
 
-Implementation: `components/project-showcase.tsx`
+Implementation:
+
+- Static project markup: `components/project-showcase.tsx`
+- Named click capture: `components/project-analytics-link.tsx`
 
 Properties:
 
@@ -294,10 +303,14 @@ study creates a new tracker and a new milestone set.
 
 #### Route-transition safeguard
 
-`SmoothScrollLink` uses `router.push(..., { scroll: false })` and then animates
-the previous scroll position toward the top. Without coordination, the newly
-mounted case study can briefly calculate its progress at the old page's bottom
-position and falsely emit its later milestones.
+Same-page hash links retain their anchor URL and browser history while a
+controlled `requestAnimationFrame` transition uses the document's scroll
+padding. Modified clicks and links without a valid same-page target retain
+normal browser behavior. For route changes, `SmoothScrollLink` uses
+`router.push(..., { scroll: false })` and then animates the previous scroll
+position toward the top. Without coordination, the newly mounted case study can
+briefly calculate its progress at the old page's bottom position and falsely
+emit its later milestones.
 
 For a same-origin route change without a hash:
 

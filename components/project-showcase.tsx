@@ -1,7 +1,5 @@
 // Analytics: Update docs/analytics.md if this file's tracking behavior changes.
 // SEO: See docs/seo.md; update it if this file's functionality changes.
-"use client";
-
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -10,13 +8,12 @@ import {
   DatabaseIcon,
   SparkIcon,
 } from "@/components/icons";
+import { ProjectAnalyticsLink } from "@/components/project-analytics-link";
 import { ProjectPreview } from "@/components/project-preview";
-import { SmoothScrollLink } from "@/components/smooth-scroll-link";
 import {
   iconLinkClass,
   projectPreviewBackgroundClass,
 } from "@/components/ui";
-import { capturePostHogEvent } from "@/lib/posthog-client";
 import type { Project } from "@/lib/projects";
 
 interface ProjectShowcaseProps {
@@ -72,37 +69,29 @@ function FeaturedProject({ project }: { project: Project }) {
         <TechnologyList project={project} />
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-auto lg:pt-9">
-          <SmoothScrollLink
+          <ProjectAnalyticsLink
             className={primaryButtonClass}
             href={`/work/${project.slug}`}
-            onClick={() =>
-              capturePostHogEvent("project_case_study_clicked", {
-                project: project.slug,
-                source: "homepage",
-              })
-            }
+            project={project.slug}
+            trackingEvent="project_case_study_clicked"
           >
             View Case Study
             <ArrowRightIcon
               className={`${iconLinkClass} group-hover:translate-x-1`}
             />
-          </SmoothScrollLink>
+          </ProjectAnalyticsLink>
           {project.liveUrl && (
-            <a
+            <ProjectAnalyticsLink
               className={secondaryButtonClass}
               href={project.liveUrl}
+              project={project.slug}
+              trackingEvent="project_website_clicked"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() =>
-                capturePostHogEvent("project_website_clicked", {
-                  project: project.slug,
-                  source: "homepage",
-                })
-              }
             >
               Visit Live Website
               <ArrowUpRightIcon className={iconLinkClass} />
-            </a>
+            </ProjectAnalyticsLink>
           )}
         </div>
       </div>
@@ -130,37 +119,29 @@ function SupportingProject({ project }: { project: Project }) {
         <TechnologyList project={project} />
 
         <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-auto sm:pt-8">
-          <SmoothScrollLink
+          <ProjectAnalyticsLink
             className={primaryButtonClass}
             href={`/work/${project.slug}`}
-            onClick={() =>
-              capturePostHogEvent("project_case_study_clicked", {
-                project: project.slug,
-                source: "homepage",
-              })
-            }
+            project={project.slug}
+            trackingEvent="project_case_study_clicked"
           >
             View Case Study
             <ArrowRightIcon
               className={`${iconLinkClass} group-hover:translate-x-1`}
             />
-          </SmoothScrollLink>
+          </ProjectAnalyticsLink>
           {project.liveUrl && (
-            <a
+            <ProjectAnalyticsLink
               className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-semibold text-muted transition-colors hover:text-foreground"
               href={project.liveUrl}
+              project={project.slug}
+              trackingEvent="project_website_clicked"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() =>
-                capturePostHogEvent("project_website_clicked", {
-                  project: project.slug,
-                  source: "homepage",
-                })
-              }
             >
               Visit website
               <ArrowUpRightIcon className={iconLinkClass} />
-            </a>
+            </ProjectAnalyticsLink>
           )}
         </div>
       </div>
@@ -209,20 +190,17 @@ function ProjectImageLink({
   className: string;
 }) {
   return (
-    <SmoothScrollLink
+    <ProjectAnalyticsLink
       className={`relative grid min-w-0 overflow-hidden p-7 focus-visible:-outline-offset-4 sm:px-11 sm:py-9 ${
         projectPreviewBackgroundClass
       } ${className}`}
       href={`/work/${project.slug}`}
       aria-label={`View the ${project.name} case study`}
-      onClick={() =>
-        capturePostHogEvent("project_preview_clicked", {
-          project: project.slug,
-        })
-      }
+      project={project.slug}
+      trackingEvent="project_preview_clicked"
     >
       <ProjectPreview project={project} />
-    </SmoothScrollLink>
+    </ProjectAnalyticsLink>
   );
 }
 
