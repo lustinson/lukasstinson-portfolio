@@ -100,10 +100,8 @@ export default function PortfolioHome() {
               id="hero-title"
               className="max-w-3xl text-5xl font-bold tracking-[-0.065em] leading-[0.95] sm:text-6xl lg:text-7xl"
             >
-              Fewer things to worry about.{" "}
-              <span className="text-accent">
-                More room to run your business.
-              </span>
+              Less to manage.{" "}
+              <span className="text-accent">More time for business.</span>
             </h1>
             <div className="mt-7 flex items-center gap-4 lg:block">
               <p className="min-w-0 flex-1 text-lg leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
@@ -173,10 +171,9 @@ export default function PortfolioHome() {
           <SectionShell>
             <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(18.75rem,0.7fr)] lg:items-end lg:gap-18">
               <div>
-                <p className={sectionKickerClass}>Selected work</p>
+                <p className={sectionKickerClass}>SELECTED WORK</p>
                 <h2 id="work-title" className={sectionTitleClass}>
-                  Real projects that solve real{" "}
-                  <span className="text-accent">business challenges.</span>
+                  A few things I&apos;ve built.
                 </h2>
               </div>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
@@ -197,12 +194,9 @@ export default function PortfolioHome() {
           <SectionShell>
             <Reveal>
               <div className="max-w-5xl">
-                <p className={sectionKickerClass}>How I can help</p>
+                <p className={sectionKickerClass}>HOW I CAN HELP</p>
                 <h2 id="services-title" className={sectionTitleClass}>
-                  Technology should leave you with{" "}
-                  <span className="text-accent">
-                    fewer things to worry about.
-                  </span>
+                  What I can take off your plate.
                 </h2>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
                   We start with what is slowing the business down, then build the
@@ -258,13 +252,13 @@ export default function PortfolioHome() {
             <Reveal className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(18.75rem,0.85fr)] lg:gap-x-20">
               <div className="lg:col-span-2">
                 <p className={`${sectionKickerClass} text-accent-lime`}>
-                  A clear point of view
+                  A CLEAR POINT OF VIEW
                 </p>
                 <h2
                   id="about-title"
                   className="max-w-5xl text-5xl font-semibold tracking-[-0.06em] leading-none sm:text-6xl lg:text-7xl"
                 >
-                  I don&apos;t sell technology.
+                  Technology should make things easier.
                 </h2>
               </div>
               <div className="max-w-3xl self-start text-lg leading-relaxed tracking-tight text-zinc-300 sm:text-xl">
@@ -331,11 +325,10 @@ export default function PortfolioHome() {
             <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(18.75rem,0.7fr)] lg:items-end lg:gap-18">
               <div>
                 <p className={sectionKickerClass}>
-                  Experience & qualifications
+                  EXPERIENCE & QUALIFICATIONS
                 </p>
                 <h2 id="experience-title" className={sectionTitleClass}>
-                  A track record across product, data, and{" "}
-                  <span className="text-accent">cloud.</span>
+                  Where I&apos;ve worked and what I&apos;ve learned.
                 </h2>
               </div>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
@@ -471,10 +464,9 @@ export default function PortfolioHome() {
           <SectionShell>
             <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(18.75rem,0.7fr)] lg:items-end lg:gap-18">
               <div>
-                <p className={sectionKickerClass}>Technical skills</p>
+                <p className={sectionKickerClass}>TECHNICAL SKILLS</p>
                 <h2 id="skills-title" className={sectionTitleClass}>
-                  Broad enough to connect the system.{" "}
-                  <span className="text-accent">Focused enough to ship.</span>
+                  The tools I work with.
                 </h2>
               </div>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-muted lg:mb-1 lg:mt-0 lg:text-lg">
@@ -536,13 +528,13 @@ export default function PortfolioHome() {
             <Reveal className="grid gap-10 rounded-3xl bg-foreground p-7 text-white sm:p-13 lg:grid-cols-[minmax(0,0.85fr)_minmax(24rem,1.15fr)] lg:items-start lg:gap-20 lg:p-16">
               <div>
                 <p className={`${sectionKickerClass} text-accent-lime`}>
-                  Get in touch
+                  GET IN TOUCH
                 </p>
                 <h2
                   id="contact-title"
                   className="max-w-3xl text-4xl font-semibold tracking-[-0.06em] leading-none sm:text-5xl lg:text-6xl"
                 >
-                  Let&apos;s talk.
+                  Have something in mind?
                 </h2>
                 <ContactFallbacks className="mt-8 hidden lg:block" />
               </div>
