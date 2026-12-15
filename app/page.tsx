@@ -1,13 +1,13 @@
 // SEO: See docs/seo.md; update it if this file's functionality changes.
 import type { Metadata } from "next";
 import PortfolioHome from "@/components/portfolio-home";
-import { site, siteKeywords } from "@/lib/site";
+import { homepageSeo, site, siteKeywords } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: site.title,
+    absolute: homepageSeo.title,
   },
-  description: site.description,
+  description: homepageSeo.description,
   keywords: [...siteKeywords],
   alternates: {
     canonical: "/",
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_CA",
     url: "/",
-    title: site.title,
-    description: site.description,
+    title: homepageSeo.title,
+    description: homepageSeo.description,
     siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: site.title,
-    description: site.description,
+    title: homepageSeo.title,
+    description: homepageSeo.description,
     images: [site.image.path],
   },
 };
@@ -37,7 +37,7 @@ const structuredData = {
       url: site.url,
       name: site.name,
       alternateName: "Lukas Stinson Portfolio",
-      description: site.description,
+      description: homepageSeo.description,
       inLanguage: "en-CA",
       publisher: {
         "@id": `${site.url}/#person`,
@@ -47,8 +47,8 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": `${site.url}/#profile`,
       url: site.url,
-      name: site.title,
-      description: site.description,
+      name: homepageSeo.title,
+      description: homepageSeo.description,
       inLanguage: "en-CA",
       isPartOf: {
         "@id": `${site.url}/#website`,
@@ -73,9 +73,9 @@ const structuredData = {
       familyName: "Stinson",
       url: site.url,
       image: `${site.url}${site.portrait.path}`,
-      jobTitle: "Software Consultant and Developer",
+      jobTitle: "Independent Software and Technology Consultant",
       description:
-        "Software consultant and developer helping small businesses build, connect, and maintain practical software systems that simplify daily operations.",
+        "Independent software and technology consultant based in Victoria, BC, helping small businesses connect their tools, automate workflows, and build maintainable systems.",
       email: site.email,
       address: {
         "@type": "PostalAddress",
@@ -105,6 +105,7 @@ const structuredData = {
         "AWS",
         "Small Business Software",
         "Business Automation",
+        "Technology Consulting",
         "Software Integrations",
         "Automated Reporting",
         "Cloud Infrastructure",

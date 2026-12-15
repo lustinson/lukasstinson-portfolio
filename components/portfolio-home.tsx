@@ -181,8 +181,10 @@ export default function PortfolioHome() {
               id="hero-title"
               className="max-w-3xl text-5xl font-bold tracking-[-0.065em] leading-[0.95] sm:text-6xl lg:text-7xl"
             >
-              Less to manage.{" "}
-              <span className="text-accent">More time for business.</span>
+              Practical technology help for{" "}
+              <span className="text-accent">
+                Victoria small businesses.
+              </span>
             </h1>
             <div className="mt-7 flow-root sm:flex sm:items-center sm:gap-4 lg:block">
               <figure className="group relative float-right ml-4 w-28 shrink-0 pb-2.5 pr-2.5 pt-2.5 sm:order-2 sm:float-none sm:ml-0 sm:w-48 sm:pb-3 sm:pr-3 sm:pt-3 lg:absolute lg:right-0 lg:top-12 lg:w-72 lg:pb-10">
@@ -203,9 +205,11 @@ export default function PortfolioHome() {
                 </div>
               </figure>
               <p className="min-w-0 flex-1 text-base leading-relaxed tracking-tight text-muted sm:text-xl lg:max-w-3xl">
-                I&apos;m Lukas Stinson. I help small businesses build, connect
-                and maintain practical software systems, so there is less
-                technology for the owner to manage.
+                I&apos;m Lukas Stinson, an independent software and technology
+                consultant based in Victoria, BC. I help small businesses
+                connect their tools, automate repetitive work, improve their
+                systems and build software that makes day-to-day operations
+                easier.
               </p>
             </div>
             <div className="clear-both mt-6 grid grid-cols-2 gap-3 sm:flex sm:gap-3">
@@ -280,8 +284,9 @@ export default function PortfolioHome() {
                   What I can take off your plate.
                 </h2>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                  We start with what is slowing the business down, then build the
-                  simplest dependable system that solves it.
+                  I work with Victoria small businesses and independent
+                  operators. We start with what is slowing the business down,
+                  then build the simplest dependable system that solves it.
                 </p>
               </div>
             </Reveal>

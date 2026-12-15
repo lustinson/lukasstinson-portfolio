@@ -35,8 +35,17 @@ export const site = {
   },
 } as const;
 
+export const homepageSeo = {
+  title: "Software & Automation Consultant in Victoria, BC | Lukas Stinson",
+  description:
+    "Helping Victoria small businesses simplify operations with practical software, workflow automation, integrations and technology consulting. Let's talk.",
+} as const;
+
 export const siteKeywords = [
   "Lukas Stinson",
+  "Victoria BC Software Consultant",
+  "Victoria BC Technology Consultant",
+  "Victoria BC Business Automation",
   "Small Business Software",
   "Software Consultant",
   "Business Automation",

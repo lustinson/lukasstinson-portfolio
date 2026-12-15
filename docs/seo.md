@@ -10,6 +10,11 @@ Keep the site title, description, canonical origin, social image, location,
 profile image, and external profile links aligned with the visible portfolio
 content.
 
+Homepage-specific title and description values live in `homepageSeo` so local
+consulting intent is explicit without changing fallback metadata shared by
+other routes. Keep the visible homepage copy and `Person` JSON-LD aligned with
+those values.
+
 Search titles and descriptions should:
 
 - Clearly identify Lukas Stinson and the page topic.
@@ -19,6 +24,8 @@ Search titles and descriptions should:
 - Emphasize practical software systems for small businesses, then support that
   positioning with relevant automation, integration, cloud, data, full-stack
   development, and AWS experience.
+- Establish Victoria, BC as the service location naturally when relevant to
+  the page.
 
 The production origin is `https://lukasstinson.com`.
 
@@ -57,6 +64,7 @@ Current structured data includes:
 - A connected `WebSite`, `ProfilePage`, and `Person` graph on the homepage.
 - A `CreativeWork` and `BreadcrumbList` graph on each case-study page.
 - External identity links for LinkedIn and GitHub.
+- Lukas Stinson's independent consulting role and Victoria, BC location.
 - Lukas Stinson's verified education and AWS certification.
 
 When changing identity or project facts, update the shared source data and
