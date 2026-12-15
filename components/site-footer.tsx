@@ -18,6 +18,7 @@ export function SiteFooter() {
         >
           <SmoothScrollLink href="/#work">Work</SmoothScrollLink>
           <SmoothScrollLink href="/#services">Services</SmoothScrollLink>
+          <SmoothScrollLink href="/#support">Support</SmoothScrollLink>
           <SmoothScrollLink href="/#about">Approach</SmoothScrollLink>
           <SmoothScrollLink href="/#experience">Experience</SmoothScrollLink>
         </nav>

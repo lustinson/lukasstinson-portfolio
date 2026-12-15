@@ -32,6 +32,7 @@ import {
   education,
   earlierExperience,
   featuredExperience,
+  ongoingSupport,
   services,
   skillGroups,
   type ExperienceItem,
@@ -334,6 +335,66 @@ export default function PortfolioHome() {
                 );
               })}
             </div>
+          </SectionShell>
+        </section>
+
+        <section
+          id="support"
+          className="bg-background py-22 lg:py-28"
+          aria-labelledby="support-title"
+        >
+          <SectionShell>
+            <Reveal className="grid gap-14 lg:grid-cols-[minmax(0,0.82fr)_minmax(28rem,1.18fr)] lg:gap-24">
+              <div>
+                <h2 id="support-title" className={sectionTitleClass}>
+                  {ongoingSupport.heading}
+                </h2>
+                <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+                  {ongoingSupport.description}
+                </p>
+                <ContactServiceLink
+                  className="group mt-7"
+                  topic={ongoingSupport.id}
+                  aria-label={ongoingSupport.cta}
+                >
+                  <span className={textLinkStrongClass}>
+                    {ongoingSupport.cta}
+                    <ArrowUpRightIcon className={iconLinkClass} />
+                  </span>
+                </ContactServiceLink>
+              </div>
+
+              <ol className="border-t border-line">
+                {ongoingSupport.inclusions.map((inclusion, index) => (
+                  <li
+                    key={inclusion.title}
+                    className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-line py-6 sm:grid-cols-[3.5rem_minmax(0,0.65fr)_minmax(0,1fr)] sm:gap-6"
+                  >
+                    <span className="font-mono text-sm font-semibold text-accent">
+                      0{index + 1}
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
+                      {inclusion.title}
+                    </h3>
+                    <p className="col-start-2 text-sm leading-relaxed text-muted sm:col-start-3 sm:text-base">
+                      {inclusion.description}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+
+            <Reveal
+              className="mt-13 grid gap-5 border-t border-foreground/20 pt-7 sm:grid-cols-2 lg:ml-[calc(41%+1.5rem)] lg:mt-10 lg:gap-10"
+              delay={0.1}
+            >
+              <p className="text-sm leading-relaxed text-muted sm:text-base">
+                {ongoingSupport.scope}
+              </p>
+              <p className="border-l-[3px] border-accent-lime pl-5 text-sm leading-relaxed text-muted sm:text-base">
+                {ongoingSupport.exclusions}
+              </p>
+            </Reveal>
           </SectionShell>
         </section>
 

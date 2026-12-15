@@ -69,6 +69,12 @@ Keep route-specific canonical and Open Graph metadata out of the root layout.
 Configure shared defaults such as `metadataBase`, site identity, robots rules,
 icons, and social defaults in `app/layout.tsx`.
 
+The homepage describes ongoing support as an optional monthly extension for
+existing systems and previously delivered projects. Keep that visible scope
+aligned with the contact topic, consulting-page FAQ, and service structured
+data. It must not be presented as unlimited development, emergency response,
+computer repair, hardware support, or managed IT.
+
 ## Structured data
 
 Structured data must be factual and synchronized with the page content. Do

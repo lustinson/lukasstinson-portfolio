@@ -106,7 +106,7 @@ export const consultingFaqs = [
   {
     question: "Do you provide ongoing support?",
     answer:
-      "Yes. I offer ongoing monthly support and maintenance for the systems I build, including improvements, issue resolution and further work as your business changes. The monthly arrangement is scoped to the system and support you need.",
+      "Yes. Monthly support is available by agreement for existing systems and projects I have delivered. It can cover agreed health checks, issue investigation, small improvements, usage and cost monitoring, and practical guidance. New projects and substantial development are scoped separately.",
   },
   {
     question: "Can you work with a business outside Victoria?",

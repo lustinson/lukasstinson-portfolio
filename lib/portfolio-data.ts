@@ -47,6 +47,46 @@ export const services = [
   },
 ] as const;
 
+export const ongoingSupport = {
+  id: "support",
+  title: "Ongoing support",
+  heading: "Ongoing support. Less to worry about.",
+  description:
+    "Technology shouldn't become another thing you have to manage. I offer ongoing support to help keep your systems running smoothly, resolve issues and make small improvements as your business evolves.",
+  inclusions: [
+    {
+      title: "System health checks",
+      description:
+        "Periodic, proactive checks of the applications, integrations and automations we agree should be monitored.",
+    },
+    {
+      title: "Issue investigation",
+      description:
+        "Help identifying what went wrong and working toward a practical fix when something stops working.",
+    },
+    {
+      title: "Small improvements",
+      description:
+        "Minor adjustments to existing workflows, integrations and configurations as your needs change.",
+    },
+    {
+      title: "Usage and cost monitoring",
+      description:
+        "Review relevant hosting, software usage and recurring service costs so surprises are easier to spot.",
+    },
+    {
+      title: "Ongoing guidance",
+      description:
+        "A consistent point of contact with context on how your systems were built, for practical questions and decisions.",
+    },
+  ],
+  scope:
+    "Monthly support is optional and intended for existing systems and projects I have already delivered. The systems covered and scope of work are agreed in advance. Major features, substantial development and new projects are scoped and quoted separately. Hosting, software and other third-party costs are not included.",
+  exclusions:
+    "This is not unlimited development, 24/7 emergency support, computer repair, hardware support or managed network services.",
+  cta: "Looking for ongoing support? Let's talk.",
+} as const;
+
 export const experience: ExperienceItem[] = [
   {
     id: "talos-technologies",

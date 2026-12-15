@@ -1,4 +1,4 @@
-import { services } from "@/lib/portfolio-data";
+import { ongoingSupport, services } from "@/lib/portfolio-data";
 
 export const contactFieldLimits = {
   name: 100,
@@ -24,6 +24,10 @@ export const contactTopics = [
     value: id,
     label: title,
   })),
+  {
+    value: ongoingSupport.id,
+    label: ongoingSupport.title,
+  },
 ] as const;
 
 export type ContactTopic = (typeof contactTopics)[number]["value"];

@@ -26,7 +26,7 @@ const validPayload = {
   message: "I need help connecting two internal tools.",
 };
 
-test("provides the four standard service titles as email topics", () => {
+test("provides consulting and ongoing support titles as email topics", () => {
   assert.deepEqual(
     contactTopics.map(({ label }) => label),
     [
@@ -35,8 +35,24 @@ test("provides the four standard service titles as email topics", () => {
       "Data and analytics",
       "Custom software",
       "Practical AI",
+      "Ongoing support",
     ],
   );
+});
+
+test("accepts ongoing support as a contact topic", () => {
+  const result = validateContactPayload({
+    ...validPayload,
+    topic: "support",
+  });
+
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  const email = createContactEmail(result.data, {
+    from: "contact@lukasstinson.com",
+    to: "owner@example.com",
+  });
+  assert.equal(email.subject, "Ongoing support - Analytical Engines");
 });
 
 function createJsonRequest(

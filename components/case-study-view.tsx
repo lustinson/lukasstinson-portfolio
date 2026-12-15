@@ -290,9 +290,23 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         <section className="border-t border-line bg-background py-18 sm:py-22">
           <SectionShell>
             <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
-              <h2 className="max-w-4xl text-4xl font-semibold tracking-[-0.055em] leading-none sm:text-5xl">
-                Have something similar in mind? Let&apos;s talk.
-              </h2>
+              <div>
+                <h2 className="max-w-4xl text-4xl font-semibold tracking-[-0.055em] leading-none sm:text-5xl">
+                  Have something similar in mind? Let&apos;s talk.
+                </h2>
+                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+                  For projects I deliver, optional monthly support can provide
+                  continuity after launch, including agreed checks, issue
+                  investigation and small improvements.{" "}
+                  <SmoothScrollLink
+                    className="font-semibold text-accent underline decoration-accent/35 underline-offset-4 hover:text-accent-dark"
+                    href="/#support"
+                  >
+                    See how ongoing support works
+                  </SmoothScrollLink>
+                  .
+                </p>
+              </div>
               <ButtonLink href="/#contact">
                 Start a conversation
                 <ArrowRightIcon className={iconLinkClass} />

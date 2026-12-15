@@ -161,11 +161,11 @@ Properties:
 
 | Property | Type | Values |
 | --- | --- | --- |
-| `topic` | string | `general`, `automation`, `data`, `applications`, `ai` |
+| `topic` | string | `general`, `automation`, `data`, `applications`, `ai`, `support` |
 | `source` | string | `form`, `service_link` |
 
 Manual form selection emits an event only when the selected value changes.
-A service-card click emits when the form receives a valid
+A service or ongoing-support link emits when the form receives a valid
 `portfolio:contact-topic` custom event. The topic is copied from
 `lib/contact-config.ts`; do not send the display label if the stable value is
 available.

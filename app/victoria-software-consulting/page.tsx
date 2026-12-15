@@ -69,6 +69,7 @@ const structuredData = {
         "Custom software",
         "Data reporting",
         "Practical AI implementation",
+        "Ongoing support for delivered systems",
       ],
       description: victoriaConsulting.description,
       url: pageUrl,

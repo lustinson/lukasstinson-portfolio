@@ -16,6 +16,7 @@ import {
 const navigation = [
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
+  { label: "Support", href: "/#support" },
   { label: "Approach", href: "/#about" },
   { label: "Experience", href: "/#experience" },
 ];
