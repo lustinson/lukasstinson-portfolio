@@ -5,8 +5,6 @@ export const victoriaConsulting = {
     "Victoria Software Consulting for Small Businesses | Lukas Stinson",
   description:
     "Lukas Stinson helps Victoria small businesses connect software, automate workflows and build practical systems that simplify day-to-day operations.",
-  location:
-    "Independent software and technology consulting in Victoria, British Columbia.",
 } as const;
 
 export const localBusinessFacts = [

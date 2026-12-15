@@ -20,7 +20,6 @@ import {
   consultingFaqs,
   digitalBarriers,
   localBusinessFacts,
-  victoriaConsulting,
 } from "@/lib/victoria-consulting";
 
 const sectionTitleClass =
@@ -47,7 +46,7 @@ export function VictoriaConsultingPage() {
                 Victoria small businesses.
               </span>
             </h1>
-            <div className="mt-9 grid gap-8 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.65fr)] lg:items-end lg:gap-20">
+            <div className="mt-9 grid gap-8 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.65fr)] lg:items-center lg:gap-20">
               <p className="max-w-3xl text-lg leading-relaxed tracking-tight text-muted sm:text-xl">
                 I&apos;m an independent software and technology consultant
                 based in Victoria, BC. I help small teams connect their
@@ -55,18 +54,22 @@ export function VictoriaConsultingPage() {
                 around the way they already operate.
               </p>
               <div>
-                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                  <ButtonLink href="/#contact">
-                    Tell me what is not working
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  <ButtonLink
+                    className="whitespace-nowrap !px-4"
+                    href="/#contact"
+                  >
+                    Start a conversation
                     <ArrowRightIcon className={iconLinkClass} />
                   </ButtonLink>
-                  <ButtonLink variant="secondary" href="#relevant-work">
-                    See relevant work
+                  <ButtonLink
+                    className="whitespace-nowrap !px-4"
+                    variant="secondary"
+                    href="#relevant-work"
+                  >
+                    See my work
                   </ButtonLink>
                 </div>
-                <p className="mt-5 text-sm leading-relaxed text-muted">
-                  {victoriaConsulting.location}
-                </p>
               </div>
             </div>
           </Reveal>
