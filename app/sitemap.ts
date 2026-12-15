@@ -2,6 +2,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
+import { victoriaConsulting } from "@/lib/victoria-consulting";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -9,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: site.url,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${site.url}${victoriaConsulting.path}`,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     ...projects.map((project) => ({
       url: `${site.url}/work/${project.slug}`,

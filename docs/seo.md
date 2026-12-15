@@ -39,6 +39,22 @@ Static case studies are generated from shared project and case-study content.
 Each project page owns route-specific metadata and breadcrumb JSON-LD in
 `app/work/[slug]/page.tsx`.
 
+The Victoria consulting landing page is implemented at
+`app/victoria-software-consulting/page.tsx`. Its metadata and shared visible
+content live in `lib/victoria-consulting.ts`, and it uses the same footer,
+case-study data, header, reveal behavior, and UI primitives as the homepage.
+
+The page's local ecosystem facts and national small-business research must
+remain visibly attributed. National CFIB figures must not be presented as
+Victoria-specific statistics. Keep the cited source names and research
+context current when the local data is updated.
+
+Keep the page targeted to software, automation, integrations, data, and
+custom applications for small businesses in Victoria. Do not describe the
+service as broad IT or computer support, which the visible page explicitly
+excludes. The page title, description, `h1`, service structured data, and FAQ
+scope should continue to express the same focused offer.
+
 Every indexable route must have:
 
 - Unique `metadata` or `generateMetadata`.
@@ -62,6 +78,8 @@ claims.
 Current structured data includes:
 
 - A connected `WebSite`, `ProfilePage`, and `Person` graph on the homepage.
+- A `WebPage`, `Service`, `Person`, and `BreadcrumbList` graph for the
+  Victoria consulting landing page.
 - A `CreativeWork` and `BreadcrumbList` graph on each case-study page.
 - External identity links for LinkedIn and GitHub.
 - Lukas Stinson's independent consulting role and Victoria, BC location.
